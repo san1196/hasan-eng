@@ -59,6 +59,10 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       background-color: #FAF9F6;
       color: #0F172A;
@@ -165,26 +169,26 @@
       </div>
     </div>
 
-    <!-- Sticky Navigation -->
-    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <!-- Sticky Navigation (Presisi & Rata Mobile hingga Desktop) -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         
         <!-- Brand / Logo -->
-        <a href="#" class="flex shrink-0 items-center gap-3">
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-bold text-white ring-1 ring-amber-500/40">
+        <a href="#" class="flex min-w-0 items-center gap-2.5">
+          <div class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-bold text-white ring-1 ring-amber-500/40 text-sm sm:text-base">
             H
           </div>
-          <div class="leading-tight">
-            <div class="font-serif text-base font-bold text-slate-900 whitespace-nowrap">
+          <div class="min-w-0 leading-tight">
+            <div class="font-serif text-sm sm:text-base font-bold text-slate-900 truncate">
               Hasan, M.Kom.
             </div>
-            <div class="font-mono text-[11px] text-slate-500 whitespace-nowrap">
+            <div class="hidden min-[380px]:block font-mono text-[10px] sm:text-[11px] text-slate-500 truncate">
               Software Engineer &bull; Lecturer
             </div>
           </div>
         </a>
     
-        <!-- Navigation Links (1 baris rapi) -->
+        <!-- Navigation Links (Desktop) -->
         <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-slate-700">
           <a href="#karier" class="whitespace-nowrap hover:text-slate-950 transition">Karier &amp; Reviewer</a>
           <a href="#pendidikan" class="whitespace-nowrap hover:text-slate-950 transition">Pendidikan</a>
@@ -196,9 +200,9 @@
         </nav>
     
         <!-- Action Buttons -->
-        <div class="flex shrink-0 items-center gap-2">
-          <button type="button" onclick="openCvPreviewModal()" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 transition">
-            <svg class="h-3.5 w-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="openCvPreviewModal()" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 transition">
+            <svg class="h-3.5 w-3.5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <span>Download CV</span>
@@ -219,7 +223,7 @@
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-xs font-medium text-slate-700">
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 sm:px-6 py-3 space-y-1.5 text-xs font-medium text-slate-700 shadow-sm">
         <a href="#karier" class="block py-1.5 hover:text-slate-950">Karier &amp; Reviewer</a>
         <a href="#pendidikan" class="block py-1.5 hover:text-slate-950">Pendidikan</a>
         <a href="#proyek" class="block py-1.5 hover:text-slate-950">Proyek</a>
@@ -227,7 +231,9 @@
         <a href="#akademik" class="block py-1.5 hover:text-slate-950">Pengajaran</a>
         <a href="#sdgs" class="block py-1.5 hover:text-slate-950">SDGs Indonesia</a>
         <a href="#sertifikasi" class="block py-1.5 hover:text-slate-950">Sertifikasi</a>
-        <a href="#kontak" class="block py-1.5 font-semibold text-slate-900">Hubungi</a>
+        <div class="pt-1.5 border-t border-slate-100">
+          <a href="#kontak" class="block py-1.5 font-semibold text-slate-900">Hubungi &amp; Korespondensi</a>
+        </div>
       </div>
     </header>
 
@@ -253,9 +259,6 @@
                     alt="Foto Profil Hasan, M.Kom."
                     class="w-24 h-28 sm:w-28 sm:h-32 object-cover object-top rounded-xl border-2 border-paper-200 shadow-xs bg-paper-100"
                   />
-                  <!-- <span class="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded bg-brand-900 text-white font-mono text-[10px] font-semibold shadow-xs">
-                    Ir. (Cand.)
-                  </span> -->
                 </div>
                 <div class="space-y-2">
                   <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-900 tracking-tight leading-[1.1]">
@@ -503,6 +506,9 @@
             </p>
           </div>
 
+          <!-- GRAFIK VISUALISASI: ALL 17 SDGs KE 5 SDGs TERKAIT -->
+          <div id="sdg-mapping-chart" class="mb-8"></div>
+
           <div id="sdg-filter-pills" class="flex flex-wrap gap-2 mb-6"></div>
           <div id="sdg-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
@@ -595,11 +601,10 @@
           <div>
             <span class="font-semibold text-ink-900">
               &copy; <script>document.write(new Date().getFullYear())</script> Hasan, M.Kom.
-            </span> 
-            <!-- &mdash; Seluruh data disusun berdasarkan Curriculum Vitae resmi. -->
+            </span>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <a href="https://www.linkedin.com/in/san-hasan/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-900 transition">LinkedIn</a>
           <span>&bull;</span>
           <a href="https://scholar.google.com/citations?user=B8udTHEAAAAJ" target="_blank" rel="noopener noreferrer" class="hover:text-ink-900 transition">Google Scholar</a>
@@ -607,14 +612,6 @@
           <a href="https://www.youtube.com/@HasanEduTech" target="_blank" rel="noopener noreferrer" class="hover:text-ink-900 transition">YouTube</a>
           <span>&bull;</span>
           <button onclick="openCvPreviewModal()" class="hover:text-ink-900 transition font-medium text-accent-700">Download CV</button>
-          <span>&bull;</span>
-          <!-- <button onclick="openAdminDrawer()" class="font-mono text-ink-400 hover:text-brand-900 transition flex items-center gap-1" title="Pratinjau Pengelolaan Data CV (Client-Side Storage)">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <span>Kelola Konten CV</span>
-          </button> -->
         </div>
       </div>
     </footer>
@@ -624,7 +621,6 @@
        MODAL GENERATOR & EXPORT CV A4 PDF (DENGAN FOTO PROFIL & OPSI TAMPILAN)
        ========================================================================= -->
   <div id="cv-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex flex-col items-center justify-start p-2 sm:p-6 overflow-y-auto">
-    <!-- Control Toolbar (Disembunyikan otomatis saat Print / Save as PDF) -->
     <div id="cv-preview-modal-header" class="w-full max-w-[210mm] bg-white border border-paper-200 rounded-t-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-md sticky top-0 z-10">
       <div class="flex flex-wrap items-center gap-3">
         <div>
@@ -632,13 +628,11 @@
           <p class="text-[11px] text-ink-500">Tersinkronisasi otomatis dengan data portofolio &amp; perubahan Admin Mode.</p>
         </div>
 
-        <!-- Mode Kelengkapan CV -->
         <select id="cv-export-mode" onchange="renderA4CvDocument()" class="px-2.5 py-1.5 rounded-lg border border-paper-200 bg-paper-50 text-xs font-semibold text-ink-900 focus:outline-none focus:border-brand-900">
           <option value="full">CV Lengkap (Semua Riwayat &amp; Lampiran)</option>
           <option value="executive">CV Ringkas Eksekutif (Proyek &amp; Publikasi Utama)</option>
         </select>
 
-        <!-- Toggle Foto Profil -->
         <label class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-700 cursor-pointer select-none">
           <input type="checkbox" id="cv-include-photo" checked onchange="renderA4CvDocument()" class="rounded border-paper-200 text-brand-900 focus:ring-brand-900" />
           <span>Tampilkan Foto</span>
@@ -660,11 +654,8 @@
       </div>
     </div>
 
-    <!-- A4 Paper Sheet Container -->
     <div id="cv-preview-wrapper" class="w-full max-w-[210mm] bg-white shadow-2xl rounded-b-xl border-x border-b border-paper-200 overflow-hidden mb-8">
-      <div id="cv-a4-sheet" class="w-full bg-white text-ink-900 p-6 sm:p-[14mm] text-[10.5pt] leading-[1.45]">
-        <!-- Konten A4 dirender dinamis oleh renderA4CvDocument() -->
-      </div>
+      <div id="cv-a4-sheet" class="w-full bg-white text-ink-900 p-6 sm:p-[14mm] text-[10.5pt] leading-[1.45]"></div>
     </div>
   </div>
 
@@ -688,7 +679,6 @@
         </button>
       </div>
 
-      <!-- Foto Profil Manager Bar -->
       <div class="px-5 py-2.5 border-b border-paper-200 bg-paper-50/70 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2.5">
           <img id="admin-photo-thumb" alt="Thumb Foto Profil" class="w-8 h-9 object-cover object-top rounded border border-paper-200" />
@@ -754,11 +744,11 @@
 
   <script>
     /**
-     * =========================================================================
-     * 1. KEAMANAN & UTILITAS ANTI-XSS / ANTI-SCRAPING
-     * =========================================================================
+- =========================================================================
+- 1. KEAMANAN & UTILITAS ANTI-XSS / ANTI-SCRAPING
+- =========================================================================
      */
-    const DEFAULT_PROFILE_PHOTO = "data:image/jpeg;base64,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";
+    const DEFAULT_PROFILE_PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFRARgDASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAMBAgQFBgcICf/EAEcQAAEDAgQDBQQGBwYFBQEAAAEAAgMEEQUSITEGQVEHEyJhcTKBkaEIFEJSscEVIzNicrLRJDRDosLhNVODkvAWF2N0s/H/xAAcAQEAAQUBAQAAAAAAAAAAAAAAAQIDBAUGBwj/xAA3EQACAQMDAQUHAgUEAwAAAAAAAQIDBBEFITESBhNBUWEHIjJxgZGhFLFCYpLB0SMzNFJywvD/2gAMAwEAAhEDEQA/APmFERfZZzoREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBETc2UNpLLJCmhp3SGxc1g6uVMrYT4zd/K2wUEji8F3eF1zrY21Xkfaj2jqlLuNKab8Z42X/inz8+PLJnUbTO8zN7mKMAAd8/n0spGU4ymSSBgaTpZ61PfZSWkHvL7/AHQpWTzFwGpLTzO68yrdptWrTc53M8+kmvwsIzFQgljBt4aGFw8Ubi7k3PYn0VZMLAZnySNasaOeeOQNyAEO2udL8gsmkrYYw4vkkI3LS659Aq49qdYTyrqf9TI7iH/UxJaMNNmyNLul1jvikYfExw9y2Ub4q1zrR923q65/AIGzQvIY5r43aAPtr6Lo9K9o+q2bxcYqx9dn90v3TLU7SEuNjVIs2pihf9kwyk7HYrDc0tJa4WIXsOgdqLDXIZoSxNcxfK/yvVGBVoypvcoiIujLIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAFk08Jyd6QNvDf8AFQQszyNb1K2UkjdWNIAt4jb2RyXmPtH7R1bCjGxt3iVRPqfio8bfPff0My0oqb6n4GO2la/2yNRZzXX+KRUTQ3uo4n76ki9/RdFwbwxX8S1rmUwMdKwgPlcDY+nUr23h3s3wajpw10XeSm13u1K8Aq3MKexvqNpOqs+B4RhvC1ZiEesPivoQLfFb/DOzTFql4cIAQeugX0hhPDtBTRtbHTt028IW8pcNA/ww33LDleN8Izo6fFL3mfPOHdmFZHGfrMGUNJzAjdc5xLwg+jfkhoHutzc22Y/0X13HQRubllaC08lhYtg9LUwuDqeNxFrEtUK4fLJdpF7HxeeHn2zS0s5dvlIsAPwKsjpHUMzh3fIgRvjGnwX1JjXCFG9jpGMYwnUjRcJiPAIle4PimDTqHRm4943CyI3kcbliWny/hZ4RijxfWFjDa9hyWC2XODDKNN2u5hevcS9l831TvKN7i8a2cNHLyjFMPqcNq3w1MTmPZewPks+y1Gpb1o17efTOO6aMKvaygsTWxiPaWOsfUHqqLKmyzRuLfabZwHkQCsVfTnZLX1rmnxrS2mtpL18/k+TQV6XdzwERF05ZCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAyKRvhe+wuLAXW3wiidVyx0zWl5kcLm1gf8Ay611B4SxpaDz6r0rs1wkVGKxTyxeFozAlfL3bTU/1usV6vhF9K+Udvy8v6m9s6XuxieocEYTDheG09FDGGBoF7fMrtaeIAgWWqwyC1rC/Vb6jZqLjVeeVH1PJ1FJdMUjY0DBcXW7pY45Iw8c9lrqKIl1rW9y28UTmNHWymCwTN5JWwNItYKjoBbUXt5KrZS063VXSgmw1JV7KLLUjX1FIzNfKBbcWWsrWBtwWghb6SNzwdCPctViNK46i5N1ZluXYPzOdrKeN7SMotsQvKu1rguLFMLmqKSFgqmtJadiV7BUscPCR71psTp88ZBFwRZTTk4yyRVipxaZ8cyUclBW5JhYnQj7pGmqxJ2hshA2OoXqHa1w66mmkroWZW5vFbkvMXlz4LuHiadSvVfZzrLs9VjRb92r7r/fKf8Ab6nKX9HEX6ESIi+jTTBERAEREAREQBERAEREAREQBERAEREAREQBERAZ2GRiSoiuAQTYedl9CdnVIyDCoXkWe8An+i8F4XZ32IRsAuWm6+jeFY+6oYiWfZFgF8n9trZ2mr3FL+Zv6S97+51Gl+9FM6+idHGzM5wHmVl0+PYNC+0tSxpG5JC5CrbV4hViKMubGNLB1hbr5rqOG+F8PY5jqiJkh5hwuPmuRjGC+I27c3wbNvHOBUxa1jjM4/dC6HBuNcIq42Oax7cxsczdj0WFUcO4MKYNFHFl/dGy1smAxU7Xvog05vFrrqrrmo/CiiMHLlneOlw+ujux2UOG4UAEFOTnLPKx1C5PBaioZIInmzrbLPxMyNbmdm8lb71NZwXO6aeMmyrMew6kbaQtA525LRV3GXD7HBktbA0nq4fNaqqwh+IgibNkcN7pQcE8Pgd3JSd6+9yXG5uqozUuUUSptcMvl4gweqbennZJ+8w3aseSSCpiL4HtcOduSrinAuEQ/raEPpZBzY42PqFydfS12FTPdFIQAc2mt1DjCTwiE5pb7mJx5hTavDJxlzXbqLL5mxWldRmWJ19H5d/NfWNdJ9Zw4PLQC9mo3XzBx+0RYzNEBY964ldn2Bt3c63bw8nn+lN/2NVquFBtHOIiL6pOYCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCuhjkmlbFEx0j3mzWtFyT0AG6tXqn0fuE5MWrq7Hpbtgom9zERuZXjkeVm3+IWm7QaxT0bTqt7UWelbLzfCX1ZkWtB3FWNNeJyvBuHV1FxdS0uIUVRSvlacrJ4iwnS+x9F9IYHRudEGtFwAFSekp6vC44q+NktVQEdzK8Zn22uCedtFu8AiDY7nW50Xy72q7RLX7qN33fRLpSazlNrO6+mDrLKz/TZhnJpMRl/Q7HzFu2oHVaB3EvFmJYdX1eE0LQKKIyD60CDJbfJGPLrqvUzhbKu7nsa71CnpsDLCGimhe3zGq5mM8PdZM9xytng8a7OuMOLOLscpcLgbHG5sT31cr4GsYwgaZSyxAO2tzqvVuEsSq6qomw6ujdFWwauadQ9hNszSNCL+9b+iwSlhcclDBETvkZa/qthJDT0EV4oo2PO5a0BX6sotZSwW6UXD3W8mtjjDcTvvZbDGHRvgFtwFhUgDp8ztSSsvEcphOl1irOGX3yjArZBRYRJXSOyxRxlzja5sOQ815VxxxhxPgNFSYz+i2ihmmLHtec8sQtcXZoLnoSvZcLcx0RhlaHNPIi6pX4HRSscBTQOadcrowR8FkUmuWizUT3WcHg/D3H/ABLiuG1WNz4JH9QgkyF9M4xykdQ3Z1tLgFdJguNwcRw5opO8AO5blcPJzeRXfS4ELFkdDRsbtdrAFgM4bgp6l1X3TBLzLRZUzkm8pYEYtRw3k5+upWwU7WtFmtFl8r9oDJZeL8RjZG94hkIOUE25k/NfX+Nxj6udNtVzdFRU9HRTRYZBFFVV0meeVjQHG/U9dLLqeyXaSHZ+5ldypdcunCWcctZecPwRg3lk7rEE8HyCi7Ptk4cm4c45q4XU/c01VappiBZrmu3t6OzCy4xfVGm39PULSndUvhmk/uuPpwcjVpulNwfKCIizS2EREAREQBERAEREAREQBERAEREAREQBERAEREAXZdkeMnDOJ2073hsNY3uzfbMNW/mPeuNV0Uj4pWSxuLXscHNI5EbFazWdNhqdjVtKnE018n4P6PcuUqjpzUl4H1fTVoa0Zr25FZDK5omY0AO5lcbwZi4xjBKeeSwmcwCRoOzuY/P3rdOhkAzxuu7zXx5Xt3Rqypy5Ta+x2lOr1wTR3FBWsI9m9hd3ksl+MNL2RQ5Wm13ZtgF52ziA0Z7mXRwDrXOmytq+KsOY8MZPeRwsQep3VEaGRKvhHo1NNTyB0krwH3u0H7Q11KGopReSF4AY6z9fUW+IXBDiCktGz6wGW2J3JtzR2P0zYTIaluQgutfmT/urndbcFHe+OT0aKvjmBjt7Ol7352WsxKaIPOW5dytsVzOGY0x7cwmZcu8Qv9na6pU4j9Zla2MXyHQ3122VmVLpZejV6lsbOoq4y/R2ywqysOQhrifUqCSMgkkkk81A9hBDGML3uNmtGpJOw+KQjllVSTUTxntzxAz8QUlAHXFLT5na/aebn5ALzxd32vYPU03HuM00pDqqmqO6kA2Nmttb3ELhCCNwvqjsHd2dXRqNG3llwWJLxUnu/u84Zxl51Oq2/EIiLszFCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIr4oZZTaONzvQK3Vq06UXOpJJLxeyJSb4LFlUFOZCZXDwt2HUq6PD5bgy2Y3nrcrZwMDWhrRYAWAXmHbTttQp2ztNPqKU57OSeVFej83+PsZlvbtvqkj2/sD4eGN9nVW6AhtbBiMjmOPO7GeE+RW9MU0Er4J2OimYbPY7cFPohVLDRYrhp3+sB497R/RexcYcG02Lxd4B3FU0eCUDfyd1C8MrW6msrk3FCv0PD4PC8cwynr4HMfdjnbOGi4fE+D8SbMJKefvLG/mQvVMbwbEMKqfq+I0xuPZdu1w6g81hMcGi3iaByIusHEoPBscRmsnlEuB8QQzB8YeSLm1yR0WK3BuIPrJDmv1IuBcr1meo7txawR266gpTSsLgS1t/wR1ZlKoQOa4fwDE2xtZUzGNl7mx1K7fDqRkMdmNF7WuVDGbvFmOcLrOYJSALZQ4hrWtFy48gBuT5BUbz5LyShwWVFhoDd3PyXedmvBsokjx3E4iHWzUkLhrf8A5hH4fHotvwF2fiAR4ljcF5zZ0VI8XDOhf1Ply5r0h0DKeB00u4bcrNoUVB5ZgXFx1e7E+JPpNYUcO7X6qoawiPEaOKfNyMjP1b/fYMK8lxCgZVXkhsyYbjk7/dfSn0paOOppqHFHftY5nN9WuH9QF86ytIeT0K3mnandaTcq4tpYkvs15NeKNdKEakcM5mRjo3lj2lrgbEHkqLoKinhqm5ZhZ42eNx/VYMmDVNiYS2UcuRXumi9v9Mv6aVxJUqninx9Hxj54ZrqltOL23NailnpqiA2mhez1CiXbUq1OtFTpyTXmnlGO01yERFcICIiAIiIAiIgCIiAIilip55f2cbj58lZr3NG3j11ZqK820l+SUm+CJFmMw+UnxuYwetysqKjpmbsdKf3tvguT1Lt5o1isKp3j8ob/AJ4/Jejbzl4GpAJNgLlZMNFK8Xd+rb57/BbVjQ0WY1rB0aLKoGi4XU/ahc1YuNlSUPV7v7cffJkws1/EzFipImfYznq7+iyow7RocWtG9lVrS54a3dZJjDW2tp+K85vtTvL+fXc1HN+r/ZcL6GXCnGHCMfLmPkpI2EnbRXxtF1cXhtiRz081g4Kz076OWMHCuOXUtzaqiu3+Jpv+BK+zcLnhrqVugJI2XwV2YVQpeP8ABp3EAPqWxE9A/wAP4lfa2AiejeA8mxAVxLMSlvDNxi2BUeIU76app2TRu3a4beY6HzXlnGnAFfhQdWYTDJX0g9uIC80fnb7Q9NfIr2qklbPGMwBK5ntO484b7PcFGIY7VPL5LimpIrOmncOTRyA5uOg+Sx5xUtpIv0qsobxPn6YxB/ipZD/0ipY4727ujf8A9lvmVouGuMOIe0TtJqH4fw53NJVO0iph4aew0c95sCTzOmuwXeOw7EIjVCvgdh0dFEZqyerbkjgjH2nHn5AXJOgWBUoyjLGDaUq8ZRznBrKSmqJp44IoyZZHZWRsGZ7j0C9m7P8AgWDB8mJ14E+JEeC+rYL9OrvP4Lhuwfjfs/xLGJcPgfNTYw55ZTzV4a3603/47GzD+4dfM8vdw0bXtbkr9Ol3fxcmHcXHXtHgiZG1uvzWk4nrQIDCx2+62mJTmOMtZuei540E1XLmkuBqdVl0o79TMKT8Dwr6RsTX8MZnG3duYR5kuAt818yVhLZ3L6n+lNGyj4KaHi0ktbFG0X6XcfwXy5VtznNYXV2ruymPBjtPmNFPFIWEHlzULGm91eL3VoqNi2S7bGzmnkdljVGGYfUEl0PduP2ozb5bK2nkscjj6LJa7lyWfZajdWU+u2qOD9HgolTjLlGnqOHX701Sx46PFj8QsCownEIAS6nc5o5s8X4Lqg+ykDxyK7Sy9pGr0MKr01F6rD+6x+xjStIPg4Mgg2IsRyKLta2jpKtv9ohBdye3R3xWjrcAmZd1K8St+67R39CvQtH9oOmX+IV33U/Xj+r/ADgxp2048bmmRXSxSRPLJWOY4cnCytXdQnGcVKLymY4REVRBJTQSVEgjjFzzPIeqzBQMY79ZKHeTP91l0EYgprD23DM7+isaMxGq8N7S+0C9ndToWEummts4y35vL4Xljw3NjRto4zIthjjiHgYB5kXKmbmPNA0Ab63V7be9ec3F1XupupXm5Pzbz+5lRiorYZdgq2tsrgqOOqsElp30KtO/ojjsqbqCRFiNLA4xzB8T7+05uh96zG1EErbxytcD0KwXMD9CLhQ/oqCV+cNMZve7DYqNyTZvlZGDY3PIKJpL353alRtiDTbe2l7qVotZSDKp5XxStlicWvYQ5pHIjUfML9BuFJosX4foMQaQ4VNNHMCOeZoP5r894PbF+S+x+x3jPCME7CMGxrGKzu46WJ9Ll9qSV8b3AMYObrW9BqbBVZDO9434qwvgThioxvFXXDfDBA02fPIfZY38zyFyvibjPimt4z4vnxXiDEHGonN2sa0ubDHfwsY3kBf89Tdd52i4hxP2k4ieIauikGHR3jw6ia45Q08/MXHif9oizdBceIYpTYphWMvGIskjqAbkkWv0I8vwVuq5QjlGXZUoSmuvg9R4B4k414XbLHgWN0tHBJdx76lY8tbfcdBfTcrt63jXi7GqCTD8ZrqSrimaY5GCNxDiRtZziPXkF4tgeIOeGjNbYjXa22/T4DUrtsFbNPYA3aRaw2tvbX4677nTRYneTXidXb2dnWeHTNBinD7Kd/fU8r4muu+zmHLYHcEDQeenvXsvYL211WHVEHDXF9e+ow+SzKaumdmfTnkHO+1HyudW+m3BcTVMdNQkvcCXDMb636HXf1OnQFeZYVJVVOMTwwsdJBI67i1pcY3feH5jmPMBXKVVzeJGFrOmUKEVKjsz9JCyOUB+jgRcEG49VbGzQttboV87fRy7VX0dRFwDxZMYnsd3WHVMzvZPKF5PI6ZD526L6P06e4q88x2OXwfK30zcQJxLAsK2IEtQ/wA9mN/1L563GuxXq30rsS+u9rdRS5iWUNLFANdiQXn+YfBeUHZXWQRvjtq1WDNe9lNfda7E6CpqpA6Otkjit4oxp81SwT1FbSQ/t5mNPS+vwCy6OcTwh7Q6x2utfQYTS05B7rM7m52pWzZlaAAMo6XRZBeDfyVc3RRucNbqjToqiCYOI5qoeRzUV0LxzQkrVRw1Ufd1EYeOR5j0K0Nfg80Ti6mvNH0+0PdzW7D7oX2XR6F2qv8ARZf6Msw8Yvj6eT+X1yWKlCNTk5OSGWMXfG9o822RdPO5sjnRyNDmvbqDzReiWXtSt3B/qqLUv5cNY+uDFlZyz7rMGNxMb78mlRxkWCupDma4HeyjjPhAXiyNhgmJ1VzCorknRXsUjBPvqrTr6o0iyodtUBGd1S+qq4C6gkkdHKzWwJsoJMtjeunkpR4RZWNdoCquQgXuVUOtzUd7bK4WQkyG2DvCbr1HsRwJvEz6qCqfJUx0DwYqR1+7/Walztdrt9kWzHc20Plcdr7r2r6IFdFD2oT4ZMfDiFA8NHV8ZDx8syqTwEfQ3AHCccWH1Eda3vHl9wXDW3L4fJcf259lVFxHw5LNRQMZiNMC+B4bv1afI/ivcII2xykNFgQrJ6ZkrXscLgp3mXh8FUZSi+pcn5pllRhda+mqGOZJE8tc1w1BB2XofBFb35a2+YnQDfn/AF67nyCm+kxhMVD2u4jh0LY43Php549gDnZ4rnyIvfzWNwvw++KiZLSYm10wB2hzNd6ZuYG4Iv0uFgVIqMsHYaXOdXE4rYh7TaksDYw7cZiQb387/a9fhova/o99l0EPAlNilfAHVuID6w7MNWtd7I+Fj714FxHT1tVjNLBX4g2ZslQyN7pow0NaXAXJbyAPw2X35gFFFRYdFTxNa1kbAxoGwAFgr9v7icjW67cupUUVsfNfbt2aOMP6Vw6G1ZC32QP2rR9n1HL4LoPo9dtUOJRQ8IcZVXdYowd1RVkzrfWbaCN5O0g2BPtbHXf2zivCYcTw90TmAu5L5g7beyiRzKjGMKayCqjY58rXeFkoAuTfk63PY89bFZL99ZRoM+DPK+1fEf0t2mcR1wcXNfiMrWE/da7KPk1c2dBZRxHM3MSSSLknmryeaggpdVacpVo9dEUAkvppZWOdY2F7pfXRWyvDcoI8RNggKjXorxb0Vg2V17IQXE6b2Vjni+6ONtFA9x2RkkmY3vdHPUOa6XUEhz807fIFFHGf7Q7yb+aIiGjFpHDvdL6q1hIcR0JCrDZsosbq12lTIP3lAJLqRhUN9bK8FSSZDHaK7koWnmpAdFJBQhYtcD3RI3Gqyz1UUzcwIUMF9JIHxNPkplgYeS0OjP2Ss0HkiAVpdrawsrjpqo3boCeI6rs+x3GRgPalw1ij35I48QjjkP7kn6t3ycuIjOyyMzmtzMNnt1aehGyDhn6ZQm8hB3BspCLS36rnezzGGY/whhGNMcHCtoopyR94sGb/ADXW7xSqjoqOaslNmQRukcT0aCT+CttblSXgfHn0uaeKs7UamajLnSCCGGQgaEsbqGnmRcXC0HZ85zKHI4gDrc5SPyF+f2T5LM4nmkxjE5q6o8clVMZZLm13uJNnfdeL2B2NlPglMIfZDrk8m6kjfT73UcwsOUupnoNpZK1UUvLc5PtEjP17wh1+elj/AOf/ANG6+wvo98W/+sOzPD6yeQOr6T+x1uupkYAA4/xNyu95XyhxfTd5MHgA6aAajyt5dPe3ovSfob4y+i4xxbh57j3NdSCpY3l3kTrE+9rz8PJXKT8DS65Qz768D6kl1cAuB7fJIKHsq4krnNAezD5GsP7zvAP5l3ztZF419MHEfqfZDU01xetrIIN+WYvP8iyocnLnxlELNAvoFc7dWt0ARzreSrIKpdWNfe5VR0QFd/VQg56k/dYPmVJI4MYXHYKylaRECb5nG5QE49yH3Kl1a86eakgte7konHQWVHu81GXaqkkvHmR8ULlG09ElfZu9uSgkpAQXyu8gNEUNK7+zSP8AvOKKAWROu4dVZObVh5XaCqMNnaHVUrTaWF99wQbJ4EEwOiqCrAdFUnkpJJWnkpWnTbVY7XaKRrualEE3oqHVWtJVw80Bin9VWA8pB81mNOm6xa5pLA5o8TTdTQPDmAg7hQiSVWHfdVurSpILgQHWvcLIY4lqxRfTzU8R0Qk+zvoc42cS7LW4dI+8uFVktNa+zHfrGfzOHuXfdstWaPs5xyRrsrjRuYDa9s1m7c9187fQjxv6txljeAPdZlbSMqYx+/E6x/yv+S91+kLIY+zPFXAkeCPZ1v8AFZz5Kl8l+3Wa0M+a/c+cnU4MjSRo1gFiM1mf64+h3as2CIRggjawIc7boCen3X/FI23y5d8xLcpt4ueX7r+rToeSkYQAMpAGpBa24tzLRzH3mctwsBHpcnk0nEUWdpc7fW+ZvxuOR6j0cFkdhdWcO7buHHagTyy0ztfvxO399vXQquLgGP3C1nf9uvP913uK0fB1Q6i7U+F6hpADcVgANrWBeGnTludORuFXT+JGq1Sn1UJfI+64zmu5fM/04cVAo+HMFaTmkmlqnDyaAwfNxX0tD4YLlfFf0u8VOIdsD6IOvHh1DDCBfQOdd7v5gsyPJwR5JyUUg96kKtKrIImg3UoNk9AqOI3QENU7OWQg+0dfQLIabDRYlOc8z5TyOVvuWSDoiDLi5RPeqvcoJX21RgtkerL6qJz9d1Vp0VJJI02UdU4CInZXA2WNiDz3JA56KGCWLw0MYPMXRUqDljY0cgiMEbbEq2s/Zsdza4JaxuEqSDTO8ggLmnwq5QxOu33KXkgLmnRXByj20uqgqQZDHdCrwbhY7XKVpQF7hcWWPSnI58J+ydPRT8lBUXZKyUfwu9EYMrkqHqqA3Gm6rvspBQqSI8lEqsNjooB6D2CY3+gO2PhqufJkilqxSzEnTJKDH+JB9y+ufpHX/wDarGTzbCx219pGcl8GCaSBzKiFxbLE4SMIOoc03B+IX3L2r4nHj3YFXYzEbtrMFbVNINtSxr/xU43LtJ4nF+qPFG+x4reyM2ba3LN1b0eNRzVxLr65r5he5s7NyueT+jtnKCJ/6qNwvq3M3Lr6lv8AqYfcrg4ZRYttl/ibl/1M8t2rXHpZhYs4d265FtT7Onnpy/eby3C5SSd1FxFhlaLh1PWwS9fZe0789BvzHousr2lzSLHNcD2tb8tev3XbHYrhuKw6Kne8Gxa24sLbHl01+B02KmLw0Yt5HNJo/QSRwEAA57L89+17FG4x2r8TYix2Zj8QkYw/usOQfyr7gxDiCKl7PzxC947qDCvrhN+kOf8AGy/PMSyTySTym8krjI89STc/MrYJYPOS8kqgKoSqXUkF+hCgrJC2PK323GzfVSk6HosTN3tZe92xj5lQwZMDGxxho2AsrybBWZvIq1zjyUgo93uWJO7zUsrisOdzuipZJRrruUzNeiw2Fwd7JWZHoy50UIFSdFi1RLpI2dXBTTPymyxWHPWM6C5RgzJnAPGl7IoZZBmRQCt+VlbMP1brdEcS06q15u02KkEVK67B6LKC19K7xvZ0KzmHkoQLiqXCqrTopBe13JSsPvUAPqVe11iiBkA3sqSND2Fp5hWNN1dfVSCymeXMyu9ppsVPfmFivJjqA/7L9D68lkA3GvRAVG5I1Vb6qg1VOaAnBuzZfUXAONfpn6IOJ0z3h0uGUVZRP52awF7P8rh8F8tN1abL1bsN4gFPwH2j8OTP8M2DSV0Iv9prHRvt7nM+ClFUeTd0kgfRQm4N2Mv9kE5RYH7rujufNTC9xbMXF1xlFiXW1IHJ/UbOWuw17hh1LmLv7sy+cX8OUf8Aczy3CzGvBBDrWsAQ46W5Anp0fy5rXHpsXkTW7sXyZcpOg8OU7kD7nVu7TqFxnF7M0Twb3OhBNztz66c/tDzC7OoLiCbuLs3kHZrfAP8Ak4LjuK9IrtyluXloLX5dBfl9k+RUFFxvTZ7Rx9xK6D6JVDLnAmxHD6SgFj1IDv8AKxy+W4dt16JxxxD9Y7CeCsDbIHFtdVueOgicWt//AEXncejVsk84Z5vWj0za9WXG97pfqqDUnRUJ6bIWyk7xHE519gooBkjGmp1cepUdS7vJmQj+J35KY6NsoBR5PVQvebaEqr3G6iebjqgLS9x5n4qzM6+l1V2nNQl1ioYJCfM3VA4g3vfyVl7hUDvGAoBSR1rqOlcA+SQ8hYJM7dMOYHjMet7KAZEMeYd49FdPL/hs1POyKoBhbKy41uo5IpGi7DcdCooiYpSy+nJZRks3XdQDWBwZVagtzbgrOidssSuc24eNCCp4nXAso8QZXvTRWjUBVVQKaKocL3CtKtQGSw2CvB52UDDpZSBSgXTNEkZbtfY9CraZ+dmujho71V4Nx0WPL+pqA/7L9D6oDKv8EO3qrbghXdEBew6K6HEqnC/rclMbfWaOaklBNgY5G2d+R9yjaddCo6puaNw01CMmLw8ns9Cb4dSkDeJhblde5yi5B5O6jmp4ZxdupGhIIGnnYfi34LVYJVR1GAUUzHNyup4w7SwBAtZ3w0csxj7nxg5ifFc2N+V+jujua1+D0qnJNJo2MpBhJswNDOZu3L682dDu0rlOJw50b75rgm99Te3P963ucNd107HOLRlzbkgtHivzIHJ3Vuzhsud4iY0Ur3DLlDLix8OW+hH7t9ubTpsoLlRZgzzaWsnnjhonuvDSvkMQvtnILvmApWnSyxKfWR7tdXHl5rKBs1Z8F7qPNa8uqpJ+pcDYWCtkcA0k6WQ9Fg4nKbNgafE82PpzVT2LQonPkL5so8TtLnksktl52+KshbkjDQ3QK8uHQoCMxvO7m/NWPjd98fBSOcNdfRRPdqgInx6G8g+H+6jMbebz8Fc92vVWEqkAtYBq5xUYyh+l0c5UvpcFQCGqfZpssika4wNa3wjmVg1Ru6wWfRPBi32RAnyxwxl5+J5oopB3rgCLtHVFO4FQ0WDrbKhN2AqQ+JtlC0WYR0QGHVgFpUlG+8LTfXZW1BFioqF3tNPIqkGzjPyUgsoIyVM2yqQBVjrX9FIdVG8aKQVYQCpGHRQNNlKDooBkMcrahgkicw7HX3q2MqS4GhKqBBSSFzcrvbabFZF1hz/qahso9l2jvyWU11xooBe0pILtVoVztlIO14ArjLgLqZzy59LI5rQPaaw66feG+i6KGUENILLWNjuMvl1b5bhefcD1Hd4vNSkgieO4aTa7mm4seRtddxTucHNs43L9wLEn8neWxWFUWJM7fS6/eW8fTb7G5p33Ba6xuACHOsPIE/yv5bFabjN3dYLUzOJDgCLuFjm53HJ/UbOGoW1pS3K03AABOjbgDmQOberdwuY7S5+7wplODYyva0jPc5RqBf7TdPC7cbFURWWkbK6q93bTn5JnB0zSGgWspxso4hYKSy2CPNmHENbclaumJqKl0x22b6KXFp8rBAw+J+noFfSMDIgBoo8QTkq0u3VSd1GTspBRx8lE8q9xUTzY6KARm6sLrI92u6glfrZUsFxdcpew9ysajyLFQCG2eY67BZNBYPcPiFjwavcfNT0X7R6IGe09AitFwiqJKR7e5Ru5oiEIwqn2SoaP23oipZJsYdwp2IirRDLjz9FY/wBlERAiClb7KIoQJIuSlKIpQMSv/ur1PB+zCIniCQbhX/eRFIJsA/49T+jv5SvSf8Wb+OJEWLW+I6vQv9l/P+xtaL+9Rf8A3D+C4jtK/ueD/wDW/mRFRD40bPU/+DP5L/1OUj9lSD8vzRFneBwJqK7/AIk3+FZ42CIqUCrlG/dEUgtOzvRQu2RFSS+EYzuagl5oipYLmclSfmiICOl2d6lT0f7VyIpQZnH2EREZB//Z";
 
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
@@ -819,10 +809,30 @@
     }
 
     /**
-     * =========================================================================
-     * 2. REFERENSI SDGs INDONESIA (TPB - PERPRES NO. 111 TAHUN 2022)
-     * =========================================================================
+- =========================================================================
+- 2. REFERENSI 17 SDGs & 5 SDGs TERKAIT (TPB - PERPRES NO. 111 TAHUN 2022)
+- =========================================================================
      */
+    const ALL_17_SDGS = [
+      { num: 1, code: "SDG 1", name: "Tanpa Kemiskinan", color: "#E5243B" },
+      { num: 2, code: "SDG 2", name: "Tanpa Kelaparan", color: "#DDA63A" },
+      { num: 3, code: "SDG 3", name: "Kehidupan Sehat & Sejahtera", color: "#4C9F38" },
+      { num: 4, code: "SDG 4", name: "Pendidikan Berkualitas", color: "#C5192D" },
+      { num: 5, code: "SDG 5", name: "Kesetaraan Gender", color: "#FF3A21" },
+      { num: 6, code: "SDG 6", name: "Air Bersih & Sanitasi Layak", color: "#26BDE2" },
+      { num: 7, code: "SDG 7", name: "Energi Bersih & Terjangkau", color: "#FCC30B" },
+      { num: 8, code: "SDG 8", name: "Pekerjaan Layak & Ekonomi", color: "#A21942" },
+      { num: 9, code: "SDG 9", name: "Industri, Inovasi & Infrastruktur", color: "#FD6925" },
+      { num: 10, code: "SDG 10", name: "Berkurangnya Kesenjangan", color: "#DD1367" },
+      { num: 11, code: "SDG 11", name: "Kota & Permukiman Berkelanjutan", color: "#FD9D24" },
+      { num: 12, code: "SDG 12", name: "Konsumsi & Produksi Bertanggung Jawab", color: "#BF8B2E" },
+      { num: 13, code: "SDG 13", name: "Penanganan Perubahan Iklim", color: "#3F7E44" },
+      { num: 14, code: "SDG 14", name: "Ekosistem Lautan", color: "#0A97D9" },
+      { num: 15, code: "SDG 15", name: "Ekosistem Daratan", color: "#56C02B" },
+      { num: 16, code: "SDG 16", name: "Kelembagaan Tangguh & Transparan", color: "#00689D" },
+      { num: 17, code: "SDG 17", name: "Kemitraan untuk Mencapai Tujuan", color: "#19486A" }
+    ];
+
     const SDG_CATALOG = {
       "SDG 3": {
         code: "SDG 3",
@@ -867,9 +877,9 @@
     };
 
     /**
-     * =========================================================================
-     * 3. DATA LENGKAP CURRICULUM VITAE + PEMETAAN SDGs
-     * =========================================================================
+- =========================================================================
+- 3. DATA LENGKAP CURRICULUM VITAE + PEMETAAN SDGs
+- =========================================================================
      */
     const DEFAULT_CV_DATA = {
       profilePhoto: DEFAULT_PROFILE_PHOTO,
@@ -1470,9 +1480,9 @@
     };
 
     /**
-     * =========================================================================
-     * 4. DATA SERVICE LAYER (SIAP MIGRASI DATABASE / REST API)
-     * =========================================================================
+- =========================================================================
+- 4. DATA SERVICE LAYER (SIAP MIGRASI DATABASE / REST API)
+- =========================================================================
      */
     const STORAGE_KEY = 'hasan_portfolio_cv_v3';
 
@@ -1511,9 +1521,9 @@
     let cvData = DataService.load();
 
     /**
-     * =========================================================================
-     * 5. STATE UI & RENDER FUNCTIONS
-     * =========================================================================
+- =========================================================================
+- 5. STATE UI & RENDER FUNCTIONS
+- =========================================================================
      */
     let activeProjectCategory = 'ALL';
     let projectSearchQuery = '';
@@ -1878,13 +1888,171 @@
       }
     }
 
-    // 5.8 Render SDGs Indonesia Section
+    // 5.8 Render SDGs Indonesia Section + Grafik All 17 SDGs ke SDGs Terkait
     function selectSdgFilter(code) {
       activeSdgFilter = code;
       renderSdgsSection();
     }
 
+    function renderSdgMappingChart() {
+      const chartContainer = document.getElementById('sdg-mapping-chart');
+      if (!chartContainer) return;
+
+      const sdgKeys = Object.keys(SDG_CATALOG);
+
+      // Hitung jumlah kontribusi riil (Buku + Publikasi + Proyek) per SDG terkait
+      const metricsBySdg = {};
+      let maxTotalCount = 1;
+      sdgKeys.forEach(code => {
+        const booksCount = (cvData.books || []).filter(b => (b.sdgs || []).includes(code)).length;
+        const pubsCount = (cvData.publications || []).filter(p => (p.sdgs || []).includes(code)).length;
+        const projsCount = (cvData.projects || []).filter(pr => (pr.sdgs || []).includes(code)).length;
+        const total = booksCount + pubsCount + projsCount;
+        if (total > maxTotalCount) maxTotalCount = total;
+        metricsBySdg[code] = { booksCount, pubsCount, projsCount, total };
+      });
+
+      chartContainer.innerHTML = `
+        <div class="editorial-card rounded-2xl p-5 sm:p-7 bg-paper-50/60">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-paper-200">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-teal-700 font-bold">Pemetaan Fokus Dampak</span>
+              <h3 class="text-base sm:text-lg font-bold text-ink-900">Matriks 17 Tujuan Global (All SDGs) &rarr; 5 SDGs Fokus Kontribusi</h3>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-mono text-ink-500">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-brand-900 inline-block"></span>
+                <span>Terkait (5/17)</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-paper-200 border border-slate-300 inline-block"></span>
+                <span>Lainnya (12/17)</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- KOLOM KIRI: ALL 17 SDGs MATRIX -->
+            <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-paper-200">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-ink-900">1. Seluruh Tujuan (All 17 SDGs)</span>
+                <span class="text-[11px] font-mono text-ink-400">Klik tujuan aktif</span>
+              </div>
+              <div class="grid grid-cols-6 sm:grid-cols-6 gap-1.5">
+                ${ALL_17_SDGS.map(item => {
+                  const isMapped = Boolean(SDG_CATALOG[item.code]);
+                  const isSelected = activeSdgFilter === item.code;
+                  if (isMapped) {
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectSdgFilter('${item.code}')"
+                        title="${escapeHTML(item.code)}: ${escapeHTML(item.name)} (Terkait — Klik untuk filter)"
+                        style="background-color: ${item.color};"
+                        class="aspect-square rounded-lg flex flex-col items-center justify-center text-white font-mono shadow-xs transition transform hover:scale-105 ${isSelected ? 'ring-2 ring-offset-2 ring-brand-900 scale-105' : 'opacity-95 hover:opacity-100'}"
+                      >
+                        <span class="text-xs sm:text-sm font-extrabold leading-none">${item.num}</span>
+                        <span class="text-[8px] uppercase tracking-tighter mt-0.5 opacity-90">Aktif</span>
+                      </button>
+                    `;
+                  }
+                  return `
+                    <div
+                      title="${escapeHTML(item.code)}: ${escapeHTML(item.name)} (Di luar fokus utama saat ini)"
+                      class="aspect-square rounded-lg flex flex-col items-center justify-center bg-paper-100 border border-paper-200 text-ink-400 font-mono select-none"
+                    >
+                      <span class="text-xs font-semibold leading-none">${item.num}</span>
+                    </div>
+                  `;
+                }).join('')}
+                <button
+                  type="button"
+                  onclick="selectSdgFilter('ALL')"
+                  title="Tampilkan seluruh 5 SDGs terkait"
+                  class="aspect-square rounded-lg flex flex-col items-center justify-center border border-dashed border-slate-300 text-[9px] font-mono font-bold text-ink-700 hover:bg-paper-100 transition ${activeSdgFilter === 'ALL' ? 'bg-brand-900 text-white border-brand-900' : 'bg-white'}"
+                >
+                  <span>ALL</span>
+                  <span>(5)</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-ink-500 mt-3 leading-relaxed">
+                Dari <strong>17 Tujuan Pembangunan Berkelanjutan</strong>, rekam jejak riset, buku, pengabdian, dan sistem enterprise terkonsentrasi pada <strong>5 tujuan utama</strong>.
+              </p>
+            </div>
+
+            <!-- TENGAH: ALUR KONEKSI / FUNNEL BRIDGE -->
+            <div class="lg:col-span-2 flex flex-col items-center justify-center py-1">
+              <div class="hidden lg:flex flex-col items-center text-center space-y-2">
+                <div class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-700/20 text-[10px] font-mono font-bold text-teal-700">
+                  17 &rarr; 5 SDGs
+                </div>
+                <svg class="w-16 h-12 text-slate-400" viewBox="0 0 80 48" fill="none">
+                  <path d="M4 8 C 35 8, 45 24, 72 24" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 3"/>
+                  <path d="M4 24 L 72 24" stroke="#0F766E" stroke-width="2.2"/>
+                  <path d="M4 40 C 35 40, 45 24, 72 24" stroke="currentColor" stroke-width="1.75" stroke-dasharray="3 3"/>
+                  <path d="M66 18 L 74 24 L 66 30" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-[10px] font-mono text-ink-500 leading-tight">Pemetaan<br/>Karya &amp; Dampak</span>
+              </div>
+
+              <!-- Mobile Arrow -->
+              <div class="flex lg:hidden items-center gap-2 text-xs font-mono font-semibold text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-700/20">
+                <span>17 SDGs Global &darr; 5 SDGs Terkait</span>
+              </div>
+            </div>
+
+            <!-- KOLOM KANAN: GRAFIK DISTRIBUSI 5 SDGs TERKAIT -->
+            <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-paper-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-ink-900">2. Distribusi Kontribusi pada 5 SDGs Terkait</span>
+                <span class="text-[11px] font-mono text-ink-400">Buku &bull; Jurnal &bull; Proyek</span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${sdgKeys.map(code => {
+                  const meta = SDG_CATALOG[code];
+                  const m = metricsBySdg[code];
+                  const widthPct = Math.max(12, Math.round((m.total / maxTotalCount) * 100));
+                  const isSelected = activeSdgFilter === code;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectSdgFilter('${code}')"
+                      class="w-full text-left group rounded-lg p-2 transition border ${isSelected ? 'bg-paper-50 border-brand-900/40' : 'border-transparent hover:bg-paper-50'}"
+                    >
+                      <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-bold text-ink-900 flex items-center gap-1.5">
+                          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${meta.accentColor};"></span>
+                          <span>${escapeHTML(meta.code)} &mdash; ${escapeHTML(meta.shortTitle)}</span>
+                        </span>
+                        <span class="font-mono font-bold text-ink-900 text-[11px] shrink-0 ml-2">${m.total} Karya</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-paper-100 rounded-full overflow-hidden">
+                        <div
+                          class="h-full rounded-full transition-all duration-500"
+                          style="width: ${widthPct}%; background-color: ${meta.accentColor};"
+                        ></div>
+                      </div>
+                      <div class="flex items-center gap-2 mt-1 text-[10px] font-mono text-ink-500">
+                        <span>${m.booksCount} Buku</span>
+                        <span>&bull;</span>
+                        <span>${m.pubsCount} Publikasi</span>
+                        <span>&bull;</span>
+                        <span>${m.projsCount} Proyek</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderSdgsSection() {
+      renderSdgMappingChart();
+
       const pillsContainer = document.getElementById('sdg-filter-pills');
       const gridContainer = document.getElementById('sdg-cards-grid');
       const sdgKeys = Object.keys(SDG_CATALOG);
@@ -2014,9 +2182,9 @@
     }
 
     /**
-     * =========================================================================
-     * 6. GENERATOR & EXPORT CV UKURAN A4 PDF (DENGAN FOTO PROFIL)
-     * =========================================================================
+- =========================================================================
+- 6. GENERATOR & EXPORT CV UKURAN A4 PDF (DENGAN FOTO PROFIL)
+- =========================================================================
      */
     function openCvPreviewModal() {
       renderA4CvDocument();
@@ -2055,7 +2223,7 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-1">
               <span class="text-[9px] font-mono uppercase tracking-widest text-accent-700 font-bold">Curriculum Vitae</span>
-              <span class="text-ink-400 text-[9px]">&bull;</span>
+              <span class="text-ink-400 text-[9]">&bull;</span>
               <span class="text-[9px] font-mono text-ink-500">Updated 2026</span>
             </div>
             <h1 class="font-serif text-[24pt] font-bold text-ink-900 leading-tight tracking-tight">
@@ -2091,7 +2259,7 @@
         <!-- RINGKASAN & BIDANG KEAHLIAN -->
         <div class="mt-3.5 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-1.5">
-            1. Ringkasan Profesional &amp; Bidang Spesialisasi
+1. Ringkasan Profesional &amp; Bidang Spesialisasi
           </h2>
           <p class="text-[9pt] text-ink-700 leading-relaxed">
             Praktisi rekayasa perangkat lunak enterprise (Odoo ERP, Laravel, Integrasi Sistem, Cloud &amp; DevOps) sekaligus dosen Ilmu Komputer dengan fokus penelitian pada <strong>${cvData.specializations.map(s => escapeHTML(s)).join(', ')}</strong>. Berpengalaman memimpin implementasi sistem ERP skala nasional serta aktif menulis buku ajar ber-ISBN dan artikel jurnal ilmiah.
@@ -2109,7 +2277,7 @@
         <!-- PENGALAMAN KARIER -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            2. Pengalaman Karier Profesional &amp; Akademik
+2. Pengalaman Karier Profesional &amp; Akademik
           </h2>
           <div class="space-y-2.5">
             ${cvData.career.map(c => `
@@ -2132,7 +2300,7 @@
         <!-- KUALIFIKASI PENDIDIKAN -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            3. Kualifikasi Pendidikan
+3. Kualifikasi Pendidikan
           </h2>
           <div class="space-y-2">
             ${cvData.education.map(edu => `
@@ -2155,7 +2323,7 @@
         <!-- ACADEMIC PEER REVIEWER -->
         <div class="mt-4 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            4. Pengalaman Academic Peer Reviewer
+4. Pengalaman Academic Peer Reviewer
           </h2>
           <div class="space-y-1.5 text-[8.5pt]">
             ${cvData.reviewers.map(r => `
@@ -2173,7 +2341,7 @@
         <!-- BUKU & PUBLIKASI ILMIAH -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            5. Buku Referensi &amp; Publikasi Ilmiah (${mode === 'executive' ? 'Pilihan Utama' : `${cvData.books.length} Buku, ${cvData.publications.length} Artikel`})
+5. Buku Referensi &amp; Publikasi Ilmiah (${mode === 'executive' ? 'Pilihan Utama' : `${cvData.books.length} Buku, ${cvData.publications.length} Artikel`})
           </h2>
           <div class="space-y-1.5 mb-2.5">
             ${cvData.books.map(b => `
@@ -2199,7 +2367,7 @@
         <!-- PORTOFOLIO PROYEK -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            6. Portofolio Proyek Enterprise &amp; Aplikasi (${mode === 'executive' ? '10 Proyek Terbaru' : `${cvData.projects.length} Proyek`})
+6. Portofolio Proyek Enterprise &amp; Aplikasi (${mode === 'executive' ? '10 Proyek Terbaru' : `${cvData.projects.length} Proyek`})
           </h2>
           <div class="space-y-1.5">
             ${projectsToRender.map(pr => `
@@ -2220,7 +2388,7 @@
         <!-- PENGAJARAN & SERTIFIKASI RINGKAS -->
         <div class="mt-4 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            7. Rekapitulasi Tridharma Perguruan Tinggi &amp; Sertifikasi
+7. Rekapitulasi Tridharma Perguruan Tinggi &amp; Sertifikasi
           </h2>
           <p class="text-[8.5pt] text-ink-700 mb-1.5">
             <strong>Mata Kuliah Diampu (${cvData.courses.length} Mata Kuliah):</strong>
@@ -2242,7 +2410,7 @@
         <!-- KONTRIBUSI SDGs INDONESIA -->
         <div class="mt-4 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-1.5">
-            8. Kontribusi Tujuan Pembangunan Berkelanjutan (SDGs Indonesia)
+8. Kontribusi Tujuan Pembangunan Berkelanjutan (SDGs Indonesia)
           </h2>
           <div class="grid grid-cols-1 gap-1 text-[8.2pt] text-ink-700">
             ${Object.values(SDG_CATALOG).map(s => `
@@ -2256,9 +2424,9 @@
     }
 
     /**
-     * =========================================================================
-     * 7. MODE KELOLA KONTEN CV (ADMIN PREVIEW CRUD TANPA CREDENTIAL)
-     * =========================================================================
+- =========================================================================
+- 7. MODE KELOLA KONTEN CV (ADMIN PREVIEW CRUD TANPA CREDENTIAL)
+- =========================================================================
      */
     const COLLECTION_SCHEMAS = {
       projects: [
@@ -2370,6 +2538,39 @@
 
     function closeAdminDrawer() {
       document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function closeItemForm() {
+      editingItemId = null;
+      const formContainer = document.getElementById('admin-form-container');
+      if (formContainer) formContainer.classList.add('hidden');
+    }
+
+    function deleteAdminItem(itemId) {
+      const col = document.getElementById('admin-collection-select').value;
+      cvData[col] = (cvData[col] || []).filter(i => i.id !== itemId);
+      DataService.save(cvData);
+      renderAdminCollection();
+      renderAll();
+      showToast('Data berhasil dihapus.', 'info');
+    }
+
+    function exportCVJson() {
+      const blob = new Blob([JSON.stringify(cvData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cv_hasan_mkom_export.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File JSON CV berhasil diunduh.', 'success');
+    }
+
+    function resetDefaultCVData() {
+      cvData = DataService.reset();
+      renderAdminCollection();
+      renderAll();
+      showToast('Data dikembalikan ke pengaturan awal.', 'info');
     }
 
     function renderAdminCollection() {
@@ -2512,20 +2713,23 @@
       renderAdminCollection();
       renderAll();
     }
+
     /**
-     * =========================================================================
-     * 8. EVENT LISTENERS & INITIALIZATION
-     * =========================================================================
+- =========================================================================
+- 8. EVENT LISTENERS & INITIALIZATION
+- =========================================================================
      */
     document.addEventListener('DOMContentLoaded', () => {
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-      });
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
 
       document.querySelectorAll('.proj-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
