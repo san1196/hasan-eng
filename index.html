@@ -166,63 +166,50 @@
     </div>
 
     <!-- Sticky Navigation -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-paper-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#top" class="flex items-center gap-3 group">
-          <svg class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Monogram Hasan">
-            <rect width="64" height="64" rx="14" fill="#0F172A"/>
-            <rect x="5" y="5" width="54" height="54" rx="10" stroke="#B45309" stroke-width="2" stroke-opacity="0.85"/>
-            <path d="M19 16H26V28.5H38V16H45V48H38V34.5H26V48H19V16Z" fill="#FAF9F6"/>
-            <rect x="38" y="16" width="7" height="6" fill="#B45309"/>
-          </svg>
+    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        
+        <!-- Brand / Logo -->
+        <a href="#" class="flex shrink-0 items-center gap-3">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-bold text-white ring-1 ring-amber-500/40">
+            H
+          </div>
           <div class="leading-tight">
-            <span class="font-serif font-bold text-ink-900 text-base sm:text-lg tracking-tight block">Hasan, M.Kom.</span>
-            <span class="text-[11px] font-mono text-ink-500 hidden sm:block">Software Engineer &bull; Lecturer</span>
+            <div class="font-serif text-base font-bold text-slate-900 whitespace-nowrap">
+              Hasan, M.Kom.
+            </div>
+            <div class="font-mono text-[11px] text-slate-500 whitespace-nowrap">
+              Software Engineer • Lecturer
+            </div>
           </div>
         </a>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-ink-700">
-          <a href="#karier" class="hover:text-brand-900 transition">Karier &amp; Reviewer</a>
-          <a href="#pendidikan" class="hover:text-brand-900 transition">Pendidikan</a>
-          <a href="#proyek" class="hover:text-brand-900 transition">Proyek</a>
-          <a href="#publikasi" class="hover:text-brand-900 transition">Buku &amp; Publikasi</a>
-          <a href="#akademik" class="hover:text-brand-900 transition">Pengajaran</a>
-          <a href="#sdgs" class="hover:text-brand-900 transition">SDGs Indonesia</a>
-          <a href="#sertifikasi" class="hover:text-brand-900 transition">Sertifikasi</a>
+    
+        <!-- Navigation Links (1 baris rapi, font lebih kecil) -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-slate-700">
+          <a href="#karier" class="whitespace-nowrap hover:text-slate-950 transition">Karier &amp; Reviewer</a>
+          <a href="#pendidikan" class="whitespace-nowrap hover:text-slate-950 transition">Pendidikan</a>
+          <a href="#proyek" class="whitespace-nowrap hover:text-slate-950 transition">Proyek</a>
+          <a href="#publikasi" class="whitespace-nowrap hover:text-slate-950 transition">Buku &amp; Publikasi</a>
+          <a href="#pengajaran" class="whitespace-nowrap hover:text-slate-950 transition">Pengajaran</a>
+          <a href="#sdgs" class="whitespace-nowrap hover:text-slate-950 transition">SDGs Indonesia</a>
+          <a href="#sertifikasi" class="whitespace-nowrap hover:text-slate-950 transition">Sertifikasi</a>
         </nav>
-
-        <div class="flex items-center gap-2">
-          <button onclick="openCvPreviewModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-paper-200 bg-paper-50 text-ink-900 text-xs sm:text-sm font-semibold hover:bg-paper-100 transition" title="Pratinjau & Unduh CV A4 PDF">
-            <svg class="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+    
+        <!-- Action Buttons -->
+        <div class="flex shrink-0 items-center gap-2.5">
+          <button type="button" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 transition">
+            <!-- Icon Download/File -->
+            <svg class="h-3.5 w-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <span class="hidden sm:inline">Export CV A4</span>
-            <span class="sm:hidden">CV PDF</span>
+            <span>Download CV</span>
           </button>
-          <a href="#kontak" class="px-3.5 py-2 rounded-lg bg-brand-900 text-white text-xs sm:text-sm font-semibold hover:bg-brand-800 transition">
+    
+          <a href="#hubungi" class="inline-flex items-center whitespace-nowrap rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 transition">
             Hubungi
           </a>
-          <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg border border-paper-200 text-ink-700 hover:bg-paper-100">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </button>
         </div>
-      </div>
-
-      <!-- Mobile Nav Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-paper-200 px-4 py-3 space-y-2 text-sm font-medium text-ink-700">
-        <a href="#karier" class="block py-1.5 hover:text-brand-900">Karier &amp; Reviewer</a>
-        <a href="#pendidikan" class="block py-1.5 hover:text-brand-900">Pendidikan</a>
-        <a href="#proyek" class="block py-1.5 hover:text-brand-900">Proyek (23)</a>
-        <a href="#publikasi" class="block py-1.5 hover:text-brand-900">Buku &amp; Publikasi</a>
-        <a href="#akademik" class="block py-1.5 hover:text-brand-900">Pengajaran &amp; Bimbingan</a>
-        <a href="#sdgs" class="block py-1.5 hover:text-brand-900">Kontribusi SDGs Indonesia</a>
-        <a href="#sertifikasi" class="block py-1.5 hover:text-brand-900">Sertifikasi &amp; Keahlian</a>
-        <button onclick="openCvPreviewModal()" class="w-full text-left py-2 font-semibold text-accent-700 flex items-center gap-2">
-          <span>Generate / Export CV (A4 PDF)</span>
-        </button>
+    
       </div>
     </header>
 
