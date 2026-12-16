@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasan, S.Kom., M.Kom. — Software Engineer & Computer Science Lecturer</title>
+  <meta name="description" content="Portofolio profesional dan akademik Hasan, S.Kom., M.Kom. — Software Engineer (Enterprise ERP & Web) dan Dosen Ilmu Komputer." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: {
+              900: '#0F172A',
+              700: '#334155',
+              500: '#64748B',
+              400: '#94A3B8',
+            },
+            paper: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+            },
+            brand: {
+              900: '#1E3A8A',
+              800: '#1E40AF',
+              700: '#1D4ED8',
+              50: '#EFF6FF',
+            },
+            teal: {
+              700: '#0F766E',
+              50: '#F0FDFA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .editorial-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .editorial-card:hover {
+      border-color: #CBD5E1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-900 selection:text-white">
+
+  <!-- Toast Notification (Pengganti alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Admin Mode Banner (Hanya muncul saat mode pengelolaan lokal aktif) -->
+  <div id="admin-banner" class="hidden bg-amber-950 text-amber-50 text-xs py-2 px-4 border-b border-amber-800 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="font-mono font-medium">MODE PRATINJAU ADMIN (LOCAL STORAGE)</span>
+        <span class="hidden sm:inline text-amber-200/80">— Perubahan disimpan di browser lokal & siap diekspor ke JSON / REST API.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminDrawer()" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-semibold hover:bg-amber-400 transition">
+          Kelola Data CV
+        </button>
+        <button onclick="toggleAdminMode(false)" class="px-2.5 py-1 rounded border border-amber-700 hover:bg-amber-900 transition">
+          Tutup Mode Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-paper-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded bg-brand-900 text-white font-mono font-bold text-sm flex items-center justify-center tracking-tight">
+          HS
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-ink-900 text-sm sm:text-base tracking-tight block">Hasan, S.Kom., M.Kom.</span>
+          <span class="text-[11px] font-mono text-ink-500 hidden sm:block">Software Engineer &bull; CS Lecturer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink-700">
+        <a href="#karier" class="hover:text-brand-900 transition">Karier & Reviewer</a>
+        <a href="#pendidikan" class="hover:text-brand-900 transition">Pendidikan</a>
+        <a href="#proyek" class="hover:text-brand-900 transition">Proyek</a>
+        <a href="#publikasi" class="hover:text-brand-900 transition">Buku & Publikasi</a>
+        <a href="#akademik" class="hover:text-brand-900 transition">Pengajaran</a>
+        <a href="#sertifikasi" class="hover:text-brand-900 transition">Sertifikasi</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#kontak" class="px-3.5 py-2 rounded-lg bg-brand-900 text-white text-xs sm:text-sm font-semibold hover:bg-brand-800 transition">
+          Hubungi
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg border border-paper-200 text-ink-700 hover:bg-paper-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-paper-200 px-4 py-3 space-y-2 text-sm font-medium text-ink-700">
+      <a href="#karier" class="block py-1.5 hover:text-brand-900">Karier & Reviewer</a>
+      <a href="#pendidikan" class="block py-1.5 hover:text-brand-900">Pendidikan</a>
+      <a href="#proyek" class="block py-1.5 hover:text-brand-900">Proyek (23)</a>
+      <a href="#publikasi" class="block py-1.5 hover:text-brand-900">Buku & Publikasi</a>
+      <a href="#akademik" class="block py-1.5 hover:text-brand-900">Pengajaran & Bimbingan</a>
+      <a href="#sertifikasi" class="block py-1.5 hover:text-brand-900">Sertifikasi & Keahlian</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO & RINGKASAN PROFIL -->
+    <section class="bg-white border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Main Intro -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 text-xs font-mono text-ink-700 bg-paper-100 px-3 py-1.5 rounded-md border border-paper-200">
+              <span class="w-2 h-2 rounded-full bg-teal-700"></span>
+              <span>Karawang / Jakarta, Indonesia</span>
+              <span class="text-ink-400">&bull;</span>
+              <span>ID &amp; EN</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight leading-[1.15]">
+                Hasan, S.Kom., M.Kom.
+              </h1>
+              <p class="text-lg sm:text-xl font-medium text-brand-900">
+                Software Engineer &amp; Developer &mdash; Lecturer &amp; Assistant Professor
+              </p>
+            </div>
+
+            <p class="text-base text-ink-700 leading-relaxed max-w-2xl">
+              Praktisi rekayasa perangkat lunak enterprise (<span class="font-semibold text-ink-900">Odoo ERP, Laravel, Integrasi Sistem &amp; Cloud</span>) di <span class="font-medium">PT Juke Solusi Teknologi</span> sekaligus akademisi Ilmu Komputer di <span class="font-medium">STTI Sony Sugema</span> dengan fokus riset pada <span class="font-medium">Image Processing, Machine Learning, Artificial Intelligence,</span> dan <span class="font-medium">Software Engineering</span>.
+            </p>
+
+            <!-- Field of Specialization Tags -->
+            <div id="hero-specializations" class="flex flex-wrap gap-2 pt-1"></div>
+
+            <!-- Action Links -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#proyek" class="px-5 py-2.5 rounded-lg bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800 transition">
+                Jelajahi Portofolio Proyek
+              </a>
+              <a href="https://www.youtube.com/@HasanEduTech" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-paper-200 bg-white text-ink-900 text-sm font-semibold hover:bg-paper-50 transition">
+                <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>YouTube @HasanEduTech</span>
+              </a>
+              <button onclick="copyProtectedEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-paper-200 bg-paper-50 text-ink-700 text-sm font-medium hover:text-ink-900 hover:bg-paper-100 transition" title="Salin alamat email profesional">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span id="masked-email-btn">Salin Email Profesional</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Summary Card -->
+          <div class="lg:col-span-4">
+            <div class="editorial-card rounded-xl p-6 space-y-5 bg-paper-50/60">
+              <div class="flex items-center justify-between border-b border-paper-200 pb-4">
+                <div>
+                  <span class="text-xs font-mono uppercase tracking-wider text-ink-500">Afiliasi Aktif</span>
+                  <h2 class="text-sm font-bold text-ink-900 mt-0.5">Industri &amp; Akademik</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-teal-50 text-teal-700 border border-teal-700/20 font-medium">
+                  Active
+                </span>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div>
+                  <p class="font-semibold text-ink-900">Juke Solutions (PT Juke Solusi Teknologi)</p>
+                  <p class="text-ink-500 text-xs mt-0.5">Software Engineer &amp; Developer &bull; Dept. Solution Delivery (Enterprise Application &amp; Analytic)</p>
+                  <p class="text-ink-400 text-xs mt-0.5">Cempaka Putih, Jakarta Pusat</p>
+                </div>
+                <div class="border-t border-paper-200 pt-3">
+                  <p class="font-semibold text-ink-900">STTI Sony Sugema</p>
+                  <p class="text-ink-500 text-xs mt-0.5">Lecturer &amp; Assistant Professor &bull; Program Studi Ilmu Komputer</p>
+                  <p class="text-ink-400 text-xs mt-0.5">Kab. Karawang, Jawa Barat</p>
+                </div>
+              </div>
+
+              <!-- Key Metrics Grid -->
+              <div id="hero-stats" class="grid grid-cols-2 gap-3 pt-2 border-t border-paper-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PENGALAMAN KARIER & PEER REVIEWER -->
+    <section id="karier" class="py-14 sm:py-20 border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">01 / Rekam Jejak Profesional</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">Pengalaman Karier &amp; Peer Reviewer</h2>
+          </div>
+          <p class="text-sm text-ink-500 max-w-md">
+            Perjalanan karier di pengembangan sistem enterprise, rekayasa perangkat lunak, pengajaran perguruan tinggi, dan penelaah jurnal ilmiah.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Career Timeline (8 cols) -->
+          <div class="lg:col-span-8 space-y-5" id="career-list"></div>
+
+          <!-- Academic Peer Reviewer (4 cols) -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="editorial-card rounded-xl p-6">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="w-2 h-2 rounded-full bg-brand-900"></span>
+                <h3 class="text-base font-bold text-ink-900">Academic Peer Reviewer</h3>
+              </div>
+              <p class="text-xs text-ink-500 mb-5 leading-relaxed">
+                Penunjukan resmi sebagai mitra bestari (reviewer) untuk evaluasi substansi dan validitas metodologi manuskrip ilmiah bidang Ilmu Komputer.
+              </p>
+              <div id="reviewer-list" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PENDIDIKAN (ACADEMIC QUALIFICATIONS) -->
+    <section id="pendidikan" class="py-14 sm:py-20 bg-white border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">02 / Latar Belakang Akademik</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">Kualifikasi Pendidikan</h2>
+        </div>
+
+        <div id="education-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 4. PROYEK ENTERPRISE & PENGEMBANGAN APLIKASI -->
+    <section id="proyek" class="py-14 sm:py-20 border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">03 / Implementasi Sistem</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">Portofolio Proyek (<span id="project-total-count">23</span>)</h2>
+          </div>
+          <p class="text-sm text-ink-500 max-w-md">
+            Implementasi Odoo ERP Enterprise &amp; Community, sistem perbankan, integrasi BigQuery/GCP/Oracle, hingga aplikasi web skala institusi.
+          </p>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6 bg-white p-3 rounded-xl border border-paper-200">
+          <div id="project-filters" class="flex flex-wrap gap-1.5">
+            <button data-cat="ALL" class="proj-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-900 text-white transition">
+              Semua Proyek
+            </button>
+            <button data-cat="Odoo ERP" class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-ink-700 hover:bg-paper-100 transition">
+              Odoo ERP
+            </button>
+            <button data-cat="Web & Laravel/PHP" class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-ink-700 hover:bg-paper-100 transition">
+              Web &amp; Laravel/PHP
+            </button>
+            <button data-cat="Integrasi & Maintenance" class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-ink-700 hover:bg-paper-100 transition">
+              Integrasi &amp; Maintenance
+            </button>
+          </div>
+
+          <div class="relative sm:w-64">
+            <input id="project-search" type="text" placeholder="Cari proyek, klien, Odoo 18..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg border border-paper-200 focus:outline-none focus:border-brand-900 bg-paper-50" />
+            <svg class="w-4 h-4 text-ink-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Show More / Less Control -->
+        <div id="projects-pagination" class="mt-8 text-center"></div>
+      </div>
+    </section>
+
+    <!-- 5. BUKU & PUBLIKASI ILMIAH -->
+    <section id="publikasi" class="py-14 sm:py-20 bg-white border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">04 / Karya Ilmiah</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">Buku &amp; Publikasi Jurnal</h2>
+        </div>
+
+        <!-- Books Showcase -->
+        <div id="books-list" class="mb-10"></div>
+
+        <!-- Publications Header & Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <h3 class="text-lg font-bold text-ink-900">Artikel Jurnal &amp; Prosiding (<span id="pub-total-count">13</span>)</h3>
+          <input id="pub-search" type="text" placeholder="Cari judul publikasi, jurnal, atau DOI..." class="sm:w-72 px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-paper-200 bg-paper-50 focus:outline-none focus:border-brand-900" />
+        </div>
+
+        <div id="publications-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 6. PENGAJARAN & PEMBIMBINGAN AKADEMIK -->
+    <section id="akademik" class="py-14 sm:py-20 border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">05 / Tridharma Perguruan Tinggi</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">Pengajaran &amp; Pembimbingan Skripsi</h2>
+          </div>
+          <p class="text-sm text-ink-500 max-w-md">
+            Rekapitulasi mata kuliah program sarjana, bimbingan tugas akhir lulus, dan komite penguji sidang skripsi di STTI Sony Sugema.
+          </p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap gap-2 border-b border-paper-200 pb-4 mb-6">
+          <button onclick="switchAcademicTab('courses')" id="tab-btn-courses" class="acad-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-900 text-white transition">
+            Mata Kuliah Diampu (<span id="count-courses">17</span>)
+          </button>
+          <button onclick="switchAcademicTab('supervisions')" id="tab-btn-supervisions" class="acad-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-paper-200 text-ink-700 hover:bg-paper-100 transition">
+            Bimbingan Skripsi Lulus (<span id="count-supervisions">25</span>)
+          </button>
+          <button onclick="switchAcademicTab('examinations')" id="tab-btn-examinations" class="acad-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-paper-200 text-ink-700 hover:bg-paper-100 transition">
+            Penguji Sidang Skripsi (<span id="count-examinations">22</span>)
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div id="academic-tab-content"></div>
+      </div>
+    </section>
+
+    <!-- 7. SERTIFIKASI & KEAHLIAN TEKNIS -->
+    <section id="sertifikasi" class="py-14 sm:py-20 bg-white border-b border-paper-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">06 / Kompetensi &amp; Kredensial</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 mt-1">Keahlian Teknis &amp; Sertifikasi</h2>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"></div>
+
+        <!-- Certifications Header & Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-ink-900">Sertifikasi &amp; Pelatihan (<span id="cert-total-count">34</span>)</h3>
+            <p class="text-xs text-ink-500">Pelatihan profesional, Cloud, AI/ML, dan instruktur bootcamp (2019–2026).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="cert-issuer-filter" class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-paper-200 bg-paper-50 text-ink-700 focus:outline-none focus:border-brand-900">
+              <option value="ALL">Semua Penerbit</option>
+              <option value="Google">Google Cloud / AI</option>
+              <option value="Alibaba Cloud">Alibaba Cloud</option>
+              <option value="DeepLearning.AI">DeepLearning.AI &amp; IBM</option>
+              <option value="Juke Solutions">Juke Solutions (Trainer)</option>
+              <option value="Universitas">Universitas / Akademik</option>
+            </select>
+            <input id="cert-search" type="text" placeholder="Cari sertifikasi..." class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-paper-200 bg-paper-50 focus:outline-none focus:border-brand-900" />
+          </div>
+        </div>
+
+        <div id="certifications-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- 8. KONTAK & PRIVASI -->
+    <section id="kontak" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="editorial-card rounded-2xl p-6 sm:p-10 bg-white">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="text-xs font-mono uppercase tracking-wider text-brand-900 font-semibold">07 / Korespondensi</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-ink-900">Kolaborasi Riset, Konsultasi ERP &amp; Akademik</h2>
+              <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
+                Terbuka untuk diskusi implementasi sistem enterprise berbasis Odoo ERP, pengembangan aplikasi web, penelitian kolaboratif di bidang Computer Vision/AI, maupun undangan pemateri pelatihan teknis.
+              </p>
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button onclick="openMailClient()" class="px-5 py-2.5 rounded-lg bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800 transition">
+                  Kirim Email Langsung
+                </button>
+                <button onclick="copyProtectedEmail()" class="px-4 py-2.5 rounded-lg border border-paper-200 bg-paper-50 text-ink-900 text-sm font-mono hover:bg-paper-100 transition">
+                  <span id="email-display-secure">Klik untuk menampilkan email</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-paper-50 rounded-xl p-5 border border-paper-200 space-y-3 text-xs sm:text-sm">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-teal-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <div>
+                  <p class="font-semibold text-ink-900">Kebijakan Privasi &amp; Keamanan Data</p>
+                  <p class="text-ink-500 mt-1 leading-relaxed">
+                    Untuk menjaga keamanan data pribadi, alamat domisili rinci, tanggal lahir, dan nomor telepon seluler tidak dipublikasikan secara terbuka. Permintaan dokumen CV lengkap atau nomor kontak langsung dapat diajukan melalui korespondensi email resmi.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-paper-200 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
+      <div>
+        <span class="font-semibold text-ink-900">&copy; 2026 Hasan, S.Kom., M.Kom.</span> &mdash; Seluruh data disusun berdasarkan Curriculum Vitae resmi.
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.youtube.com/@HasanEduTech" target="_blank" rel="noopener noreferrer" class="hover:text-ink-900 transition">YouTube</a>
+        <span>&bull;</span>
+        <!-- Tombol Mode Kelola Data (Tanpa kredensial di front-end, siap dihubungkan ke Auth Backend nanti) -->
+        <button onclick="openAdminDrawer()" class="font-mono text-ink-400 hover:text-brand-900 transition flex items-center gap-1" title="Pratinjau Pengelolaan Data CV (Client-Side Storage)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Kelola Konten CV</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADMIN / CMS DRAWER MODAL (Arsitektur Siap Database Tanpa Hardcoded Credential) -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white border border-paper-200 rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-paper-200 flex items-center justify-between bg-paper-50">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-ink-900">Panel Manajemen Data CV</h3>
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-50 text-brand-900 border border-brand-900/20">LocalStorage Adapter</span>
+          </div>
+          <p class="text-xs text-ink-500 mt-0.5">
+            Tambah, ubah, atau hapus item berdasarkan sub-CV. Tanpa menyimpan kredensial di kode sumber; siap dihubungkan ke API/Database.
+          </p>
+        </div>
+        <button onclick="closeAdminDrawer()" class="p-2 rounded-lg text-ink-500 hover:bg-paper-200 hover:text-ink-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sub-CV Collection Selector & JSON Tools -->
+      <div class="px-5 py-3 border-b border-paper-200 flex flex-wrap items-center justify-between gap-3 bg-white">
+        <div class="flex items-center gap-2">
+          <label for="admin-collection-select" class="text-xs font-semibold text-ink-700">Sub-CV:</label>
+          <select id="admin-collection-select" onchange="renderAdminCollection()" class="px-3 py-1.5 rounded-lg border border-paper-200 text-xs sm:text-sm font-medium bg-paper-50 focus:outline-none focus:border-brand-900">
+            <option value="projects">Proyek (Projects)</option>
+            <option value="career">Pengalaman Karier (Career)</option>
+            <option value="reviewers">Academic Peer Reviewer</option>
+            <option value="education">Pendidikan (Education)</option>
+            <option value="books">Buku (Books)</option>
+            <option value="publications">Publikasi Ilmiah (Publications)</option>
+            <option value="courses">Mata Kuliah Diampu (Courses)</option>
+            <option value="supervisions">Bimbingan Skripsi (Supervisions)</option>
+            <option value="examinations">Penguji Skripsi (Examinations)</option>
+            <option value="certifications">Sertifikasi (Certifications)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openItemForm()" class="px-3 py-1.5 rounded-lg bg-brand-900 text-white text-xs font-semibold hover:bg-brand-800 transition">
+            + Tambah Data Baru
+          </button>
+          <button onclick="exportCVJson()" class="px-3 py-1.5 rounded-lg border border-paper-200 text-ink-700 text-xs font-medium hover:bg-paper-100 transition">
+            Ekspor JSON (Migrasi DB)
+          </button>
+          <button onclick="resetDefaultCVData()" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-700 text-xs font-medium hover:bg-red-50 transition">
+            Reset ke Data CV Awal
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body: Form Editor + Table List -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- Dynamic Form Container -->
+        <div id="admin-form-container" class="hidden bg-paper-50 border border-paper-200 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h4 id="admin-form-title" class="text-sm font-bold text-ink-900">Tambah Data</h4>
+            <button onclick="closeItemForm()" class="text-xs text-ink-500 hover:text-ink-900">Batal</button>
+          </div>
+          <form id="admin-dynamic-form" onsubmit="handleAdminFormSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></form>
+        </div>
+
+        <!-- Records List -->
+        <div id="admin-records-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. KEAMANAN & UTILITAS ANTI-XSS / ANTI-SCRAPING
+     * =========================================================================
+     */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-ink-900 text-white border-ink-700'
+        : type === 'warning'
+        ? 'bg-amber-900 text-amber-50 border-amber-700'
+        : 'bg-ink-900 text-white border-ink-700';
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-lg border text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Rekonstruksi email saat runtime untuk menghindari scraper bot sederhana
+    function getDecodedEmail() {
+      const user = ['hasan', 'sulistyo', '96'].join('');
+      const domain = ['gmail', 'com'].join('.');
+      return `${user}@${domain}`;
+    }
+
+    function copyProtectedEmail() {
+      const email = getDecodedEmail();
+      document.getElementById('email-display-secure').textContent = email;
+      document.getElementById('masked-email-btn').textContent = email;
+
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Alamat email profesional disalin ke clipboard.', 'success');
+      } catch (err) {
+        showToast('Email ditampilkan: ' + email, 'info');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function openMailClient() {
+      const email = getDecodedEmail();
+      window.location.href = `mailto:${email}?subject=Korespondensi%20Profesional%20-%20Hasan,%20S.Kom.,%20M.Kom.`;
+    }
+
+    /**
+     * =========================================================================
+     * 2. DATA LENGKAP CURRICULUM VITAE (TERSTRUKTUR SIAP MIGRASI DATABASE)
+     * =========================================================================
+     */
+    const DEFAULT_CV_DATA = {
+      specializations: [
+        "Image Processing",
+        "Software Engineering",
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Computer Science"
+      ],
+      career: [
+        {
+          id: "car-1",
+          role: "Software Engineer & Developer",
+          company: "Juke Solutions (PT Juke Solusi Teknologi)",
+          period: "August 2019 – Present",
+          type: "Full-time • Jakarta",
+          duties: [
+            "Mengembangkan aplikasi web dan enterprise menggunakan Laravel, Python (Odoo Framework), JavaScript, jQuery, dan teknologi terkait.",
+            "Integrasi sistem dengan pihak ketiga seperti Oracle, Google Cloud Platform (GCP), basis data lintas sistem, dan REST API.",
+            "Melakukan Quality Assurance (QA) testing untuk menjamin fungsionalitas dan keandalan aplikasi.",
+            "Melakukan analisis bisnis (business analysis) untuk menggali dan mendefinisikan kebutuhan proyek perangkat lunak.",
+            "Menyusun dokumentasi teknis serta spesifikasi proyek secara terperinci.",
+            "Mengelola dan memelihara server pada lingkungan Windows dan Linux, termasuk proses DevOps.",
+            "Bekerja dengan basis data SQL Server, MySQL, dan PostgreSQL untuk pengembangan dan manajemen aplikasi."
+          ]
+        },
+        {
+          id: "car-2",
+          role: "Lecturer & Assistant Professor",
+          company: "Sony Sugema College of Information Technology (STTI Sony Sugema)",
+          period: "September 2021 – Present",
+          type: "Academic • Karawang",
+          duties: [
+            "Mengampu berbagai mata kuliah inti pada Program Studi Teknik Informatika / Ilmu Komputer.",
+            "Membimbing mahasiswa dalam penyusunan skripsi/tugas akhir dengan menjaga kualitas metodologi dan relevansi industri.",
+            "Aktif melaksanakan penelitian di bidang Image Processing, Machine Learning, Data Mining, dan Software Development.",
+            "Memublikasikan hasil penelitian pada jurnal nasional terakreditasi dan prosiding ilmiah."
+          ]
+        },
+        {
+          id: "car-3",
+          role: "Junior Programmer",
+          company: "PT Dwimitra Raya Sejati",
+          period: "May 2018 – August 2019",
+          type: "Full-time",
+          duties: [
+            "Pengembangan aplikasi berbasis website menggunakan framework CodeIgniter, MySQL, dan PHP Native."
+          ]
+        },
+        {
+          id: "car-4",
+          role: "Information Technology Analyst (Internship)",
+          company: "PT Bukit Asam (Persero) Tbk",
+          period: "October 2017 – November 2017",
+          type: "Internship",
+          duties: [
+            "Analisis sistem internal terutama yang berkaitan dengan manajemen inventaris serta pembuatan aplikasi berbasis website."
+          ]
+        }
+      ],
+      reviewers: [
+        {
+          id: "rev-1",
+          journal: "Riau Journal of Information Technology (RJTI)",
+          period: "October 2026 – April 2029",
+          institution: "Program Studi Ilmu Komputer, Fakultas Ilmu Komputer, Universitas Pasir Pengaraian",
+          sk: "SK No. 102/SK/INF-FILKOM/AK/X/2026",
+          description: "Melakukan peer review, mengevaluasi kualitas substantif manuskrip ilmiah, dan memberikan umpan balik konstruktif pada artikel penelitian bidang Ilmu Komputer sebelum publikasi."
+        },
+        {
+          id: "rev-2",
+          journal: "Sudo Journal of Computer Science",
+          period: "January 2026 – December 2026",
+          institution: "Ilmu Bersama Center Association (IBC)",
+          sk: "SK No. 0101/IBC-SUDO/1/2026",
+          description: "Bertanggung jawab atas proses penelaahan sejawat (peer review) manuskrip ilmiah untuk menjamin standar mutu akademik, validitas metodologi, dan kelayakan publikasi."
+        }
+      ],
+      education: [
+        {
+          id: "edu-1",
+          degree: "Professional Engineering Program (Ir.)",
+          institution: "Institut Teknologi Bandung (ITB)",
+          period: "2026 – Ongoing",
+          status: "Ongoing",
+          gpa: "-",
+          thesis: "Program Profesi Insinyur (PPI) — Bidang Rekayasa Informatika & Komputasi."
+        },
+        {
+          id: "edu-2",
+          degree: "Master of Computer Science (M.Kom.)",
+          institution: "Universitas Budi Luhur, Jakarta Selatan",
+          period: "2021 – 2023",
+          status: "Cum Laude, First Class",
+          gpa: "3.77 / 4.00",
+          thesis: "REAL-TIME FACE RECOGNITION USING VIOLA-JONES ADABOOST AND 2D DWT-PCA WITH KNN-KD TREE INDEX STRUCTURE"
+        },
+        {
+          id: "edu-3",
+          degree: "Bachelor of Computer (S.Kom.)",
+          institution: "Universitas Trilogi, Jakarta Selatan",
+          period: "2016 – 2020",
+          status: "Very Satisfactory, Second Class",
+          gpa: "3.24 / 4.00",
+          thesis: "DESIGN OF A KIOSKBANK FEE CALCULATOR APPLICATION (CASE STUDY: PT. DWIMITRA RAYA SEJATI)"
+        },
+        {
+          id: "edu-4",
+          degree: "Sharia Banking Information of Technology",
+          institution: "CEP-CCIT FTUI, Depok",
+          period: "2014 – 2017",
+          status: "Continuing Education Program",
+          gpa: "-",
+          thesis: "Analysis and Design of a Website-Based Mudharabah Financing Information System Using the CodeIgniter Framework at KJKS Berkah Madani"
+        }
+      ],
+      projects: [
+        {
+          id: "prj-1",
+          title: "Implementation Odoo ERP – Pesonna Indonesia Jaya",
+          tech: "Odoo 18 Enterprise",
+          category: "Odoo ERP",
+          period: "May 2026 – Dec 2026",
+          description: "Solusi terintegrasi melalui modul Purchase dan Accounting. Otomatisasi alur RFQ hingga Purchase Order (PO), pelacakan inventaris, pencatatan transaksi keuangan real-time, pelaporan keuangan, dan kepatuhan regulasi."
+        },
+        {
+          id: "prj-2",
+          title: "Odoo Unit Bisnis Industri – Bulog",
+          tech: "Odoo 17 Enterprise",
+          category: "Odoo ERP",
+          period: "Oct 2025 – Jun 2026",
+          description: "Transformasi digital untuk mengintegrasikan berbagai unit bisnis industri dan komersial ke dalam satu platform ERP (Enterprise Resource Planning) terpadu."
+        },
+        {
+          id: "prj-3",
+          title: "Odoo E-Procurement – Galeri 24",
+          tech: "Odoo 17 Enterprise",
+          category: "Odoo ERP",
+          period: "Nov 2025 – Feb 2026",
+          description: "Pengembangan sistem E-Procurement berbasis Odoo untuk pengadaan jasa, barang, serta proses tender dengan vendor."
+        },
+        {
+          id: "prj-4",
+          title: "HRIS – RS Mata Achmad Wardi (Integrasi Khanza SIMRS)",
+          tech: "Odoo 17 Community",
+          category: "Integrasi & Maintenance",
+          period: "Jun 2025 – Mar 2026",
+          description: "Integrasi Odoo HRIS dengan data dari Khanza SIMRS untuk memperoleh total jumlah pasien dan perhitungan jasa medis dokter pada modul Payroll."
+        },
+        {
+          id: "prj-5",
+          title: "Odoo Accounting – Galeri 24 (BigQuery & GCP)",
+          tech: "Odoo 17 Enterprise",
+          category: "Integrasi & Maintenance",
+          period: "Jun 2025 – Sep 2025",
+          description: "Pengembangan Odoo Accounting dengan integrasi jurnal otomatis dari Google BigQuery dan GCP Bucket untuk transaksi harian end-of-day."
+        },
+        {
+          id: "prj-6",
+          title: "Odoo Manufacture – Galeri 24",
+          tech: "Odoo 19 Enterprise",
+          category: "Odoo ERP",
+          period: "Apr 2025 – Mar 2026",
+          description: "Pengembangan modul Odoo Manufacture yang terintegrasi dengan Apps Emas untuk posting jurnal serta komunikasi dua arah dengan Odoo Accounting untuk pembuatan jurnal dan verifikasi faktur."
+        },
+        {
+          id: "prj-7",
+          title: "L1 Maintenance ICMS (Index Credit Management System)",
+          tech: "Enterprise Banking System",
+          category: "Integrasi & Maintenance",
+          period: "Mar 2023 – Aug 2026",
+          description: "Dukungan pemeliharaan operasional, validasi/pembaruan data, perbaikan bug minor, serta remediasi celah keamanan hasil penetration testing."
+        },
+        {
+          id: "prj-8",
+          title: "Odoo Budgeting – Galeri 24",
+          tech: "Odoo 17 Enterprise",
+          category: "Odoo ERP",
+          period: "Dec 2024 – Mar 2025",
+          description: "Pengembangan dan kustomisasi fitur Budgeting pada ekosistem Odoo 17 Enterprise."
+        },
+        {
+          id: "prj-9",
+          title: "HRIS – RS Mata Achmad Wardi (Core HR)",
+          tech: "Odoo 17 Community",
+          category: "Odoo ERP",
+          period: "Nov 2024 – Jan 2025",
+          description: "Pengembangan dan kustomisasi modul Human Resource Information System (HRIS) berbasis Odoo 17 Community."
+        },
+        {
+          id: "prj-10",
+          title: "Frozen Management System Application Services",
+          tech: "Odoo 17 Enterprise • Oracle",
+          category: "Integrasi & Maintenance",
+          period: "Aug 2024 – Sep 2024",
+          description: "Pengembangan Odoo untuk manajemen penjualan, stok, dan pembelian yang terintegrasi dengan basis data Oracle."
+        },
+        {
+          id: "prj-11",
+          title: "Odoo CRM PERURI-PDS",
+          tech: "Odoo 16 Enterprise",
+          category: "Odoo ERP",
+          period: "Nov 2023 – May 2024",
+          description: "Implementasi modul CRM mencakup pengelolaan Leads, Sales, Kontrak, hingga Berita Acara Serah Terima (BAST)."
+        },
+        {
+          id: "prj-12",
+          title: "Website Company Profile Petrochina",
+          tech: "Odoo 16 Enterprise",
+          category: "Odoo ERP",
+          period: "Nov 2023",
+          description: "Pengembangan website kustom dan penyempurnaan tata letak standar Odoo Website."
+        },
+        {
+          id: "prj-13",
+          title: "Operational Management System (Sea Voyage Planning)",
+          tech: "Odoo 15 Community • Tibco",
+          category: "Integrasi & Maintenance",
+          period: "Feb 2023 – Aug 2023",
+          description: "Integrasi Odoo sebagai FrontEnd dengan Tibco sebagai BackEnd untuk membangun sistem manajemen perencanaan pelayaran laut."
+        },
+        {
+          id: "prj-14",
+          title: "ICMS (Index Credit Management System) v2.0",
+          tech: "Laravel 5.8",
+          category: "Web & Laravel/PHP",
+          period: "Sep 2022 – Feb 2023",
+          description: "Pengembangan versi 2.0 aplikasi pengajuan dan pengelolaan kredit bagi nasabah perbankan."
+        },
+        {
+          id: "prj-15",
+          title: "Nuheb Umrah Platform",
+          tech: "Laravel 5.8",
+          category: "Web & Laravel/PHP",
+          period: "Nov 2020 – Dec 2022",
+          description: "Aplikasi pembuatan paket perjalanan umrah dan sistem pemesanan bagi jemaah maupun agen perjalanan."
+        },
+        {
+          id: "prj-16",
+          title: "DDSM – Kartika (Odoo.sh & DB Khanza Integration)",
+          tech: "Odoo 15 Community/Enterprise • Odoo.sh",
+          category: "Integrasi & Maintenance",
+          period: "Feb 2022 – Sep 2022",
+          description: "Integrasi data transaksi Purchase Order dan Sale Order dari DB Khanza ke Odoo serta sinkronisasi ke Odoo.sh."
+        },
+        {
+          id: "prj-17",
+          title: "ICMS (Index Credit Management System) v1.0",
+          tech: "Laravel 5.8",
+          category: "Web & Laravel/PHP",
+          period: "Dec 2019 – Feb 2022",
+          description: "Aplikasi pengelolaan pengajuan kredit nasabah perbankan versi 1.0."
+        },
+        {
+          id: "prj-18",
+          title: "Odoo Activity Management",
+          tech: "Odoo 13 Enterprise",
+          category: "Odoo ERP",
+          period: "Apr 2021 – May 2021",
+          description: "Pengembangan modul kustom Activity pada Odoo sebagai sistem manajemen tugas dan pelacakan aktivitas."
+        },
+        {
+          id: "prj-19",
+          title: "Odoo Expense Module Customization",
+          tech: "Odoo 13 Enterprise",
+          category: "Odoo ERP",
+          period: "Oct 2020 – Nov 2020",
+          description: "Pengembangan fitur kustom pada modul Expense untuk pengelolaan klaim biaya operasional."
+        },
+        {
+          id: "prj-20",
+          title: "Auction and Item Loan Application",
+          tech: "PHP Native • MySQL",
+          category: "Web & Laravel/PHP",
+          period: "Feb 2019 – Sep 2019",
+          description: "Pembangunan aplikasi lelang dan peminjaman barang inventaris untuk kebutuhan perusahaan."
+        },
+        {
+          id: "prj-21",
+          title: "Partner Fee Calculator Application",
+          tech: "PHP Native • MySQL",
+          category: "Web & Laravel/PHP",
+          period: "Jan 2019 – Jun 2019",
+          description: "Aplikasi perhitungan fee/kompensasi mitra selama periode transaksi bulanan berdasarkan jenis dan kategori transaksi."
+        },
+        {
+          id: "prj-22",
+          title: "Office Inventory Application",
+          tech: "PHP Native",
+          category: "Web & Laravel/PHP",
+          period: "Oct 2017 – Nov 2017",
+          description: "Aplikasi pencatatan dan pelacakan barang inventaris perkantoran."
+        },
+        {
+          id: "prj-23",
+          title: "Mudharabah Financing Information System",
+          tech: "CodeIgniter 3 • MySQL",
+          category: "Web & Laravel/PHP",
+          period: "Mar 2017 – Aug 2017",
+          description: "Aplikasi pembiayaan syariah akad mudharabah berbasis web pada KJKS Berkah Madani."
+        }
+      ],
+      books: [
+        {
+          id: "bk-1",
+          title: "Odoo 17: Konsep dan Implementasi Pengembangan Modul ERP",
+          year: "2026",
+          isbn: "978-634-7597-56-4",
+          author: "Hasan, S.Kom., M.Kom.",
+          summary: "Buku referensi teknis yang membahas arsitektur Odoo 17, konsep ORM, perancangan tampilan XML, alur bisnis ERP, hingga implementasi pengembangan modul kustom secara praktis."
+        }
+      ],
+      publications: [
+        {
+          id: "pub-1",
+          title: "Workshop dan Training Implementasi Integrasi Odoo dengan Khanza untuk Sistem Payroll Jasa Medis Dokter di Rumah Sakit",
+          authors: "Hasan",
+          venue: "ABDI NUSANTARA: Jurnal Pengabdian Kepada Masyarakat, vol. 2, no. 1, pp. 48–51",
+          year: "2026",
+          doi: "10.64198/abdinusantara.v2i1.84"
+        },
+        {
+          id: "pub-2",
+          title: "Implementasi Algoritma Fisher-Yates Pada Media Pembelajaran Augmented Reality Pengenalan Organisme Uniseluler: Studi Kasus SMP IT Nailul Khoir",
+          authors: "H. Hasan, R. E. Rai, Y. Diansyah, and R. Nasrulloh",
+          venue: "Journal of Information System, Applied, Management, Accounting and Research (JISAMAR), vol. 10, no. 1, pp. 186–196",
+          year: "2026",
+          doi: "10.52362/jisamar.v10i1.2277"
+        },
+        {
+          id: "pub-3",
+          title: "Pengenalan Teknologi Informasi (TI) dan Pelatihan Penggunaan Microsoft Office bagi Mahasiswa Baru Sekolah Tinggi Teknologi Informasi Sony Sugema",
+          authors: "A. Halim, Hasan, and P. Machmud",
+          venue: "Aksi Kita: Jurnal Pengabdian kepada Masyarakat, vol. 2, no. 2, pp. 525–531",
+          year: "2026",
+          doi: "10.63822/tc11b038"
+        },
+        {
+          id: "pub-4",
+          title: "Pelatihan Microsoft Word untuk Perangkat Desa dan Pemuda di Desa Kanca Kecamatan Parado",
+          authors: "A. Halim, Hasan, and P. Machmud",
+          venue: "Aksi Kita: Jurnal Pengabdian kepada Masyarakat, vol. 2, no. 1, pp. 506–513",
+          year: "2026",
+          doi: "10.63822/7mh3em69"
+        },
+        {
+          id: "pub-5",
+          title: "Proyek Pengembangan Aplikasi Pengelolaan Kasir dan Transaksi",
+          authors: "A. Maulana, H. Hasan, D. Silvi Masfufah, D. Hidayat, L. Nidasari, and W. Amjad Humaid",
+          venue: "JATI (Jurnal Mahasiswa Teknik Informatika), vol. 9, no. 3, pp. 4572–4577",
+          year: "2025",
+          doi: "10.36040/jati.v9i3.13714"
+        },
+        {
+          id: "pub-6",
+          title: "Perancangan Sistem Informasi Pembayaran SPP Berbasis Web Pada Sekolah Dasar Negeri Karawang Wetan III",
+          authors: "A. Himatul Amaliah, H. Hasan, A. Naila Nuraulia, A. Rizki Handiyani, F. Lestari, and R. Kurnia",
+          venue: "JATI (Jurnal Mahasiswa Teknik Informatika), vol. 9, no. 2, pp. 2739–2745",
+          year: "2025",
+          doi: "10.36040/jati.v9i2.13136"
+        },
+        {
+          id: "pub-7",
+          title: "Inovasi Pembukuan Digital UMKM Dengan Integrasi AppSheet Dan Google Spreadsheet",
+          authors: "A. Salim, H. Hasan, and A. Halim",
+          venue: "JATI (Jurnal Mahasiswa Teknik Informatika), vol. 9, no. 2, pp. 2497–2505",
+          year: "2025",
+          doi: "10.36040/jati.v9i2.13115"
+        },
+        {
+          id: "pub-8",
+          title: "Perancangan Aplikasi Pendaftaran Sekolah Sepak Bola (SSB) Sumber Barokah Karawang",
+          authors: "G. Guswardi, H. Abdillah Azizi, L. Amelia Ananda, M. Ilyas, H. Hasan, and H. Saputra",
+          venue: "JATI (Jurnal Mahasiswa Teknik Informatika), vol. 9, no. 2, pp. 2353–2360",
+          year: "2025",
+          doi: "10.36040/jati.v9i2.13073"
+        },
+        {
+          id: "pub-9",
+          title: "Perancangan Sistem Informasi Berbasis Website Pada Posyandu Tunggakjati",
+          authors: "A. Halim, H. Hasan, and F. Maulana",
+          venue: "JATI (Jurnal Mahasiswa Teknik Informatika), vol. 9, no. 2, pp. 2399–2406",
+          year: "2025",
+          doi: "10.36040/jati.v9i2.13069"
+        },
+        {
+          id: "pub-10",
+          title: "Penyuluhan Tentang UMKM Bagi Ibu Ibu PKK di Desa Lemahmulya Kecamatan Majalaya Kabupaten Karawang",
+          authors: "Y. Diansyah, Hasan, H. Saputra, and E. Nurbaeti",
+          venue: "Prosiding Hapemas, vol. 4, no. 1, pp. 150–153",
+          year: "2024",
+          doi: ""
+        },
+        {
+          id: "pub-11",
+          title: "Optimizing ICT Infrastructure for Smart City Development in Karawang",
+          authors: "Hasan, E. Nurbaeti, Y. Diansyah, and H. Saputra",
+          venue: "Prosiding Hapemas, vol. 4, no. 1, pp. 165–171",
+          year: "2024",
+          doi: ""
+        },
+        {
+          id: "pub-12",
+          title: "Pengenalan Wajah Secara Realtime Menggunakan Adaboost Viola-Jones dan 2D DWT-PCA dengan Struktur Index KNN-KD Tree",
+          authors: "Hasan and M. Hardjianto",
+          venue: "Decode: Jurnal Pendidikan Teknologi Informasi, vol. 4, no. 1, pp. 154–166",
+          year: "2024",
+          doi: "10.51454/decode.v4i1.300"
+        },
+        {
+          id: "pub-13",
+          title: "Perancangan Sistem Administrasi Pembayaran SPP Berbasis Web Pada TK Kenari Rengasdengklok",
+          authors: "Hasan and Rindy Antika",
+          venue: "Jurnal RESTIKOM: Riset Teknik Informatika dan Komputer, vol. 5, no. 3, pp. 383–390",
+          year: "2023",
+          doi: "10.52005/restikom.v5i3.192"
+        }
+      ],
+      courses: [
+        { id: "crs-1", name: "Project Based", count: "6x" },
+        { id: "crs-2", name: "Database Design", count: "4x" },
+        { id: "crs-3", name: "Application Project", count: "3x" },
+        { id: "crs-4", name: "Software Engineering", count: "2x" },
+        { id: "crs-5", name: "Operating System", count: "2x" },
+        { id: "crs-6", name: "Methodology Research", count: "2x" },
+        { id: "crs-7", name: "Data Structure", count: "1x" },
+        { id: "crs-8", name: "Information System Research Methodology", count: "1x" },
+        { id: "crs-9", name: "Computer Architecture and Organization", count: "1x" },
+        { id: "crs-10", name: "Data Mining", count: "1x" },
+        { id: "crs-11", name: "Multitiers Programming", count: "1x" },
+        { id: "crs-12", name: "Hardware Introduction", count: "1x" },
+        { id: "crs-13", name: "Introduction to Information Technology", count: "1x" },
+        { id: "crs-14", name: "File and Database Systems", count: "1x" },
+        { id: "crs-15", name: "Cryptography", count: "1x" },
+        { id: "crs-16", name: "Basic PHP Internet Programming", count: "1x" },
+        { id: "crs-17", name: "Algorithm and Programming Fundamental", count: "1x" }
+      ],
+      supervisions: [
+        { id: "sup-1", student: "Anika Rizki Handayani", title: "Implementation And Design of a Web-Based Counseling Guidance Information System at Ma'arif Nu Margasari Junior High School", year: "2025" },
+        { id: "sup-2", student: "Azis Maulana", title: "Design and Development of a Web-Based Online Payment System for Agung Farma Pharmacy", year: "2025" },
+        { id: "sup-3", student: "Fatimah Azzahra", title: "Designing an Online Ticketing System for Badminton Events at the Tegal Tanjung Sports Hall using the Waterfall Method and Midtrans Integration", year: "2025" },
+        { id: "sup-4", student: "Febriana Lestari", title: "Design of a Web-Based Attendance Application for Teachers and Staff at SMKN 1 Badau Using GPS and Face Selfie", year: "2025" },
+        { id: "sup-5", student: "Hilda Amelia", title: "Designing a Website-Based SPP Payment Management System Using Midtrans Payment Gateway Integration at MI Bina Qur'ani", year: "2025" },
+        { id: "sup-6", student: "Hilda Elvemia T", title: "Design of a Web-Based Laundry Management Application for Glow Laundry", year: "2025" },
+        { id: "sup-7", student: "Ryan Rhamadan Bagus Pratama", title: "Development of Android-based Interactive Educational Games for Early Childhood at TKQ Pelangi Cendekia to Improve Cognitive Abilities in Children", year: "2025" },
+        { id: "sup-8", student: "Wijdan Amjad Humaid", title: "Designing an Educational School Website as a Digital Information and Publication Medium for the Campus Teaching Program at SMKN 1 Cilamaya", year: "2025" },
+        { id: "sup-9", student: "Wulandari", title: "Designing an Employee Attendance System Using a Website-Based Face Recognition Method at PT Rekadaya Multi Adiprima", year: "2025" },
+        { id: "sup-10", student: "Zinan Alviana Azahra", title: "Designing a Web-Based Tuition Payment Information System using the Waterfall Method and Payment Gateway Case Study at RA Al-Muta'aly", year: "2025" },
+        { id: "sup-11", student: "Zitra Nafila", title: "Designing a Voter Data Security System Using Encryption Technology at the General Elections Commission to Prevent Web-Based Data Misuse", year: "2025" },
+        { id: "sup-12", student: "Muhamad Rizki", title: "Implementation of Data Mining for Classification of Student Study Periods Using The Cart Decision Tree Method Case Study: Students of Sony Sugema College of Information Technology", year: "2025" },
+        { id: "sup-13", student: "Arif Mahdi", title: "Designing a Web-Based Student Attendance Application at MI Cipeuteuy", year: "2024" },
+        { id: "sup-14", student: "Hasril Vironika", title: "Design of Web-Based Employee E-Recruitment System of PT Federal International Finance (FIF Group) Karawang", year: "2024" },
+        { id: "sup-15", student: "Zahra Almaidah", title: "Nature Tourism Ticket Booking Information System at Cipule Lake Web-Based with Prototype Method", year: "2024" },
+        { id: "sup-16", student: "Syiva Marchella Nur Azizah", title: "Website-Based Food and Beverage Ordering Information System at Planet Culinary", year: "2024" },
+        { id: "sup-17", student: "Isa Walinas Azhar", title: "Web-based Extracurricular Attendance Information System at SMK TI Muhammadiyah Cikampek", year: "2024" },
+        { id: "sup-18", student: "Alif Nur Faturrobani, Gilang Cahyadi, Mahpudin", title: "Development of a Web-based E-learning System at the School of Informatics Technology Sony Sugema", year: "2023" },
+        { id: "sup-19", student: "Rindy Antika", title: "Design of a Web-Based SPP Payment Administration System at Kenari Kindergarten Rengasdengklok", year: "2023" },
+        { id: "sup-20", student: "Fevi Tri Oktaviani", title: "Design of Web-based Spare Part Stock Control Information System", year: "2023" },
+        { id: "sup-21", student: "Hesti Dwi Fauziah", title: "Design of a Web-Based Food and Lodging Booking Information System at Saung Koffie Hideung", year: "2023" },
+        { id: "sup-22", student: "Yoga Tedirama Putra", title: "Web-based E-Order Design for Riverside Cafe", year: "2023" },
+        { id: "sup-23", student: "Iran Yuliansyah", title: "Design of a Web-Based Zakat Management Information System at the Zakat Management Unit (UPZ) of West Karawang District", year: "2023" }
+      ],
+      examinations: [
+        { id: "exm-1", student: "D. Revi Oktapia Purnama", title: "Designing a Library Website at SDN Wadas Using the Knuth Morris Pratt (KMP) Algorithm", year: "2025" },
+        { id: "exm-2", student: "Dede Silvi Masfufah", title: "Design of an Online Queue Registration Website for Health Services for Patients with Non-BPJS Health Insurance at the DKH Kedungwaringin Hospital in Bekasi Regency", year: "2025" },
+        { id: "exm-3", student: "Dian Lestari", title: "Website-Based Library Information System to Improve Accessibility at SD BPSK IX Cikampek", year: "2025" },
+        { id: "exm-4", student: "Dini Larasati", title: "Design of a Website-Based Information System at SDN Kalisari III", year: "2025" },
+        { id: "exm-5", student: "Dwi Jayanti", title: "Designing a Teacher Scheduling Website at Mts Miftahul Huda using the Fuzzy Sugeno Algorithm", year: "2025" },
+        { id: "exm-6", student: "Hamdani Abdillah Azizi", title: "Designing a Web-Based Student Association Management Information System using the Waterfall Method", year: "2025" },
+        { id: "exm-7", student: "Nisa Adilah", title: "Design of a Web-Based New Student Admissions Application (PPDB) at SMK Bina Mandiri in West Bandung Regency", year: "2025" },
+        { id: "exm-8", student: "Rulli Nasrulloh", title: "Design of Augmented Reality for Recognizing Unicellular Organisms using the Fisher-Yates Algorithm with the RUP Methodology", year: "2025" },
+        { id: "exm-9", student: "Salwa Sahira", title: "Designing a Web-Based Consultation System to Improve Accessibility for the Community in the Independent Practice of Midwife Rika Jayanti, Amd.Keb", year: "2025" },
+        { id: "exm-10", student: "Wijdan Amjad Humaid", title: "Designing an Educational School Website as a Digital Information and Publication Medium for the Campus Teaching Program at SMKN 1 Cilamaya", year: "2025" },
+        { id: "exm-11", student: "Iis Andini", title: "Design of a Web-Based Stock Taking Application at Abati Farma Pharmacy", year: "2024" },
+        { id: "exm-12", student: "Zahra Rahmi", title: "Design of a Web-Based QR Code Attendance System Application for Teachers and Staff at SDN Pinayungan II", year: "2024" },
+        { id: "exm-13", student: "Alif Amirulloh", title: "Design of a Web-Based Application for New Student Admissions (PPDB) at Cibarengkok Public Elementary School", year: "2024" },
+        { id: "exm-14", student: "Gilang Ramadhan Dhonny Mahardianto", title: "Web-Based Teacher Scheduling System at SMK Lentera Bangsa 2", year: "2024" },
+        { id: "exm-15", student: "Yuyun", title: "Design of a Website-Based Payroll Administration Information System at SMK Plus Laboratorium Indonesia", year: "2024" },
+        { id: "exm-16", student: "Nilam Nursafitri", title: "Design and Development of a Website-Based Library Application at SMP Negeri 7 Karawang Barat", year: "2024" },
+        { id: "exm-17", student: "Muhammad Firdaus Al-Husna", title: "Design of a Website for Processing Personal Member Data and LDII Organizational Information", year: "2024" },
+        { id: "exm-18", student: "Daib Ammar Taqiyuddin", title: "Computer Hardware Learning Media Based on Augmented Reality", year: "2024" },
+        { id: "exm-19", student: "M. Ikmal Nurani Mulyasar", title: "Design of a Web-Based Information System for Infaq Payments at Padamdta Mathla'un Nuroeni using the Waterfall Method", year: "2024" },
+        { id: "exm-20", student: "Gilang Aria Nugraha", title: "Web-Based Student Attendance Information System at SMK Pembangunan Global", year: "2024" },
+        { id: "exm-21", student: "Haerudi", title: "Design of a Web-Based Decision Support System for Supplier Selection using the SAW (Simple Additive Weight) Method PT. Autocomp Systems Indonesia", year: "2024" },
+        { id: "exm-22", student: "Hafizhurrohman", title: "Web-Based Letter Disposition System for Administrative Management in Vocational High Schools (SMK)", year: "2024" }
+      ],
+      skills: [
+        {
+          category: "Programming & Frameworks",
+          items: ["Python (Odoo ERP)", "PHP (Laravel, CodeIgniter)", "JavaScript", "jQuery"]
+        },
+        {
+          category: "Databases",
+          items: ["PostgreSQL", "MySQL", "SQL Server"]
+        },
+        {
+          category: "Cloud & DevOps",
+          items: ["Google Cloud Platform (GCP)", "AWS", "Linux / Windows Server", "Docker", "CI/CD"]
+        },
+        {
+          category: "Research & Teaching",
+          items: ["Image Processing", "Artificial Intelligence & ML", "Software Engineering", "Data Mining"]
+        }
+      ],
+      certifications: [
+        { id: "crt-1", title: "Pelatihan Calon Tutor Tutorial Online (Tuton) Tahap 1 Program Diploma/Sarjana Semester 2025-2026 Genap", issuer: "Universitas Terbuka", date: "Mar 2026" },
+        { id: "crt-2", title: "Webinar Pelatihan Calon Tutor Tutorial Online Program Diploma/Sarjana Semester 2025-2026 Genap", issuer: "Universitas Terbuka", date: "Mar 2026" },
+        { id: "crt-3", title: "Judge Expo Technovision 2025", issuer: "Universitas Buana Perjuangan Karawang", date: "Jul 2025" },
+        { id: "crt-4", title: "Python Training for Odoo Development (Trainer)", issuer: "Juke Solutions", date: "May 2025" },
+        { id: "crt-5", title: "Build Real World AI Applications with Gemini and Imagen Skill Badge", issuer: "Google", date: "Feb 2025" },
+        { id: "crt-6", title: "Cloud Speech API: 3 Ways Skill Badge", issuer: "Google", date: "Feb 2025" },
+        { id: "crt-7", title: "Prepare Data for ML APIs on Google Cloud Skill Badge", issuer: "Google", date: "Feb 2025" },
+        { id: "crt-8", title: "Prompt Design in Vertex AI Skill Badge", issuer: "Google", date: "Feb 2025" },
+        { id: "crt-9", title: "2024 HAPEMAS International Seminar", issuer: "Universitas Negeri Malang", date: "Oct 2024" },
+        { id: "crt-10", title: "Odoo Technical Bootcamp (Trainer)", issuer: "Juke Solutions", date: "Sep 2024" },
+        { id: "crt-11", title: "Exploratory Data Analysis for Machine Learning", issuer: "IBM", date: "Jan 2023" },
+        { id: "crt-12", title: "Neural Networks and Deep Learning", issuer: "DeepLearning.AI", date: "Jan 2023" },
+        { id: "crt-13", title: "Supervised Machine Learning: Regression and Classification", issuer: "DeepLearning.AI", date: "Jan 2023" },
+        { id: "crt-14", title: "Introduction to Data Science with Python", issuer: "DQLab", date: "Nov 2022" },
+        { id: "crt-15", title: "DevOps CI/CD Development", issuer: "BuildWith Angga", date: "Feb 2022" },
+        { id: "crt-16", title: "AWS Fundamentals Specialization", issuer: "AWS", date: "Jan 2021" },
+        { id: "crt-17", title: "Open Source Software Development, Linux and Git", issuer: "The Linux Foundation", date: "Oct 2020" },
+        { id: "crt-18", title: "Introduction to Programming Using Python", issuer: "CodePolitan", date: "Sep 2020" },
+        { id: "crt-19", title: "Membuat Toko Online dengan Laravel LiveWire dan Payment Gateway", issuer: "CodePolitan", date: "Jul 2020" },
+        { id: "crt-20", title: "Advanced PHP", issuer: "Brainmeasures", date: "May 2020" },
+        { id: "crt-21", title: "Building Web Applications in PHP", issuer: "University of Michigan", date: "May 2020" },
+        { id: "crt-22", title: "Web Geolocation dengan Laravel dan HERE Maps", issuer: "CodePolitan", date: "May 2020" },
+        { id: "crt-23", title: "Introduction to Artificial Intelligence for Business (Exam)", issuer: "Skill Academy by Ruangguru", date: "Apr 2020" },
+        { id: "crt-24", title: "Learn HTML Concept for Programming (Exam)", issuer: "Skill Academy by Ruangguru", date: "Apr 2020" },
+        { id: "crt-25", title: "Programming Foundation for Data Science (Exam)", issuer: "Skill Academy by Ruangguru", date: "Apr 2020" },
+        { id: "crt-26", title: "Introduction to Data Science with R", issuer: "DQLab", date: "Jul 2019" },
+        { id: "crt-27", title: "Alibaba Cloud Relational Database Service Technical Operations", issuer: "Alibaba Cloud", date: "Feb 2023 – Feb 2025" },
+        { id: "crt-28", title: "MySQL Database Concepts and Operations", issuer: "Alibaba Cloud", date: "Apr 2022 – Apr 2024" },
+        { id: "crt-29", title: "6th Generation Elastic Compute Service Technical Essentials", issuer: "Alibaba Cloud", date: "Mar 2021 – Mar 2023" },
+        { id: "crt-30", title: "Operate and Manage Object Storage on the Cloud", issuer: "Alibaba Cloud", date: "Mar 2021 – Mar 2023" },
+        { id: "crt-31", title: "Re-Cloud Challenges Indonesia 2021", issuer: "Alibaba Cloud", date: "Mar 2021 – Mar 2023" },
+        { id: "crt-32", title: "Using ECS to Construct a Dynamic Website", issuer: "Alibaba Cloud", date: "Mar 2021 – Mar 2023" },
+        { id: "crt-33", title: "Using OSS to Publish a Static Website", issuer: "Alibaba Cloud", date: "Mar 2021 – Mar 2023" },
+        { id: "crt-34", title: "Digital Transformation with Red Hat & Alibaba Cloud", issuer: "Alibaba Cloud Academy", date: "Jan 2021 – Jan 2023" },
+        { id: "crt-35", title: "Operate and Manage a Cloud Server", issuer: "Alibaba Cloud", date: "Jan 2021 – Jan 2023" }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 3. DATA SERVICE LAYER (ABSTRAKSI SIAP MIGRASI KE DATABASE / REST API)
+     *    - Saat ini menggunakan LocalStorage sebagai mock persistence.
+     *    - Untuk migrasi ke Supabase / PostgreSQL / Laravel API di tahap
+     *      berikutnya, cukup ganti implementasi metode di bawah ini dengan
+     *      fetch() ke endpoint backend yang dilindungi JWT/Session Auth.
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'hasan_portfolio_cv_v1';
+
+    const DataService = {
+      load() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return { ...DEFAULT_CV_DATA, ...parsed };
+          }
+        } catch (e) {
+          console.warn('Gagal membaca storage lokal, menggunakan data bawaan.', e);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_CV_DATA));
+      },
+      save(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          return true;
+        } catch (e) {
+          showToast('Gagal menyimpan ke penyimpanan lokal browser.', 'warning');
+          return false;
+        }
+      },
+      reset() {
+        localStorage.removeItem(STORAGE_KEY);
+        return JSON.parse(JSON.stringify(DEFAULT_CV_DATA));
+      }
+    };
+
+    let cvData = DataService.load();
+
+    /**
+     * =========================================================================
+     * 4. STATE UI & RENDER FUNCTIONS
+     * =========================================================================
+     */
+    let activeProjectCategory = 'ALL';
+    let projectSearchQuery = '';
+    let showAllProjects = false;
+    let activeAcademicTab = 'courses';
+    let pubSearchQuery = '';
+    let certIssuerFilter = 'ALL';
+    let certSearchQuery = '';
+
+    function renderAll() {
+      renderHero();
+      renderCareer();
+      renderReviewers();
+      renderEducation();
+      renderProjects();
+      renderBooksAndPublications();
+      renderAcademicSection();
+      renderSkillsAndCertifications();
+    }
+
+    // 4.1 Render Hero
+    function renderHero() {
+      const specContainer = document.getElementById('hero-specializations');
+      specContainer.innerHTML = cvData.specializations.map(spec => `
+        <span class="px-3 py-1 rounded-md text-xs font-medium bg-paper-100 text-ink-700 border border-paper-200">
+          ${escapeHTML(spec)}
+        </span>
+      `).join('');
+
+      const statsContainer = document.getElementById('hero-stats');
+      const stats = [
+        { label: 'Proyek Sistem', value: `${cvData.projects.length}+` },
+        { label: 'Publikasi & Buku', value: `${cvData.publications.length + cvData.books.length}` },
+        { label: 'Bimbingan Lulus', value: '25' },
+        { label: 'Sertifikasi', value: `${cvData.certifications.length}` }
+      ];
+      statsContainer.innerHTML = stats.map(s => `
+        <div class="bg-white p-3 rounded-lg border border-paper-200">
+          <div class="text-lg sm:text-xl font-extrabold text-brand-900 font-mono">${escapeHTML(s.value)}</div>
+          <div class="text-[11px] text-ink-500 font-medium">${escapeHTML(s.label)}</div>
+        </div>
+      `).join('');
+    }
+
+    // 4.2 Render Career
+    function renderCareer() {
+      const container = document.getElementById('career-list');
+      container.innerHTML = cvData.career.map((item, idx) => `
+        <article class="editorial-card rounded-xl p-6 relative">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3 border-b border-paper-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-ink-900">${escapeHTML(item.role)}</h3>
+                ${idx < 2 ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-brand-50 text-brand-900 font-semibold">Current</span>' : ''}
+              </div>
+              <p class="text-sm font-semibold text-brand-900 mt-0.5">${escapeHTML(item.company)}</p>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded bg-paper-100 text-ink-700 text-xs font-mono font-medium">
+                ${escapeHTML(item.period)}
+              </span>
+              ${item.type ? `<span class="block text-[11px] text-ink-400 mt-1">${escapeHTML(item.type)}</span>` : ''}
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-ink-700 list-disc pl-5 leading-relaxed">
+            ${(item.duties || []).map(d => `<li>${escapeHTML(d)}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    // 4.3 Render Reviewers
+    function renderReviewers() {
+      const container = document.getElementById('reviewer-list');
+      container.innerHTML = cvData.reviewers.map(rev => `
+        <div class="p-4 rounded-lg bg-paper-50 border border-paper-200 space-y-1.5">
+          <div class="text-xs font-mono text-teal-700 font-semibold">${escapeHTML(rev.period)}</div>
+          <h4 class="text-sm font-bold text-ink-900 leading-snug">${escapeHTML(rev.journal)}</h4>
+          <p class="text-xs text-ink-700 font-medium">${escapeHTML(rev.institution)}</p>
+          <p class="text-[11px] font-mono text-ink-500 bg-white px-2 py-1 rounded border border-paper-200 inline-block">
+            ${escapeHTML(rev.sk)}
+          </p>
+          <p class="text-xs text-ink-500 pt-1 leading-relaxed">${escapeHTML(rev.description)}</p>
+        </div>
+      `).join('');
+    }
+
+    // 4.4 Render Education
+    function renderEducation() {
+      const container = document.getElementById('education-list');
+      container.innerHTML = cvData.education.map(edu => `
+        <article class="editorial-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono font-semibold text-brand-900 bg-brand-50 px-2.5 py-1 rounded">
+                ${escapeHTML(edu.period)}
+              </span>
+              <span class="text-xs font-mono text-ink-500">
+                ${edu.gpa && edu.gpa !== '-' ? `IPK: <strong class="text-ink-900">${escapeHTML(edu.gpa)}</strong>` : escapeHTML(edu.status)}
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-ink-900 mt-2">${escapeHTML(edu.degree)}</h3>
+            <p class="text-sm font-medium text-ink-700 mt-0.5">${escapeHTML(edu.institution)}</p>
+            ${edu.gpa && edu.gpa !== '-' ? `<p class="text-xs text-teal-700 font-semibold mt-1">${escapeHTML(edu.status)}</p>` : ''}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-paper-200">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-ink-400 block">Tugas Akhir / Tesis</span>
+            <p class="text-xs text-ink-700 mt-1 leading-relaxed font-medium">${escapeHTML(edu.thesis)}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4.5 Render Projects
+    function renderProjects() {
+      document.getElementById('project-total-count').textContent = cvData.projects.length;
+      const grid = document.getElementById('projects-grid');
+      const pagContainer = document.getElementById('projects-pagination');
+
+      const filtered = cvData.projects.filter(p => {
+        const matchCat = activeProjectCategory === 'ALL' || p.category === activeProjectCategory;
+        const q = projectSearchQuery.toLowerCase();
+        const matchQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.tech.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      const limit = (showAllProjects || projectSearchQuery || activeProjectCategory !== 'ALL') ? filtered.length : 9;
+      const visible = filtered.slice(0, limit);
+
+      if (visible.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-white rounded-xl border border-paper-200 text-sm text-ink-500">
+            Tidak ditemukan proyek yang sesuai dengan filter pencarian.
+          </div>
+        `;
+        pagContainer.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = visible.map(p => `
+        <article class="editorial-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-paper-100 text-ink-700 border border-paper-200">
+                ${escapeHTML(p.category)}
+              </span>
+              <span class="text-[11px] font-mono text-ink-400">${escapeHTML(p.period)}</span>
+            </div>
+            <h3 class="text-base font-bold text-ink-900 leading-snug">${escapeHTML(p.title)}</h3>
+            <p class="text-xs font-mono text-brand-900 font-medium mt-1">${escapeHTML(p.tech)}</p>
+            <p class="text-xs sm:text-sm text-ink-700 mt-3 leading-relaxed">${escapeHTML(p.description)}</p>
+          </div>
+        </article>
+      `).join('');
+
+      if (filtered.length > 9 && !projectSearchQuery && activeProjectCategory === 'ALL') {
+        pagContainer.innerHTML = `
+          <button onclick="toggleShowAllProjects()" class="px-5 py-2.5 rounded-lg border border-paper-200 bg-white text-ink-900 text-xs sm:text-sm font-semibold hover:bg-paper-100 transition">
+            ${showAllProjects ? 'Tampilkan Lebih Ringkas (9 Proyek)' : `Tampilkan Seluruh ${filtered.length} Proyek`}
+          </button>
+        `;
+      } else {
+        pagContainer.innerHTML = '';
+      }
+    }
+
+    function toggleShowAllProjects() {
+      showAllProjects = !showAllProjects;
+      renderProjects();
+    }
+
+    // 4.6 Render Books & Publications
+    function renderBooksAndPublications() {
+      const booksContainer = document.getElementById('books-list');
+      booksContainer.innerHTML = cvData.books.map(b => `
+        <div class="editorial-card rounded-xl p-6 bg-paper-50/70 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-xs font-mono text-teal-700 font-semibold">
+              <span>BUKU REFERENSI</span>
+              <span>&bull;</span>
+              <span>TERBIT ${escapeHTML(b.year)}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-ink-900">${escapeHTML(b.title)}</h3>
+            <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">${escapeHTML(b.summary)}</p>
+          </div>
+          <div class="shrink-0 bg-white p-4 rounded-lg border border-paper-200 font-mono text-xs space-y-1">
+            <span class="text-ink-400 block">ISBN</span>
+            <span class="font-bold text-ink-900 text-sm">${escapeHTML(b.isbn)}</span>
+            <span class="text-ink-500 block pt-1">Penulis: ${escapeHTML(b.author)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('pub-total-count').textContent = cvData.publications.length;
+      const pubContainer = document.getElementById('publications-list');
+      const q = pubSearchQuery.toLowerCase();
+
+      const filteredPubs = cvData.publications.filter(pub =>
+        !q ||
+        pub.title.toLowerCase().includes(q) ||
+        pub.venue.toLowerCase().includes(q) ||
+        pub.authors.toLowerCase().includes(q) ||
+        (pub.doi && pub.doi.toLowerCase().includes(q))
+      );
+
+      if (filteredPubs.length === 0) {
+        pubContainer.innerHTML = `<div class="p-6 text-center text-sm text-ink-500 border border-paper-200 rounded-xl">Publikasi tidak ditemukan.</div>`;
+        return;
+      }
+
+      pubContainer.innerHTML = filteredPubs.map((pub, i) => `
+        <article class="editorial-card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-mono text-ink-400">
+              <span class="text-brand-900 font-bold">[${i + 1}]</span>
+              <span>${escapeHTML(pub.year)}</span>
+              ${pub.doi ? `<span>&bull; DOI: <span class="text-ink-700">${escapeHTML(pub.doi)}</span></span>` : ''}
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-ink-900 leading-snug">${escapeHTML(pub.title)}</h4>
+            <p class="text-xs text-ink-500">${escapeHTML(pub.authors)}</p>
+            <p class="text-xs font-medium text-ink-700 italic">${escapeHTML(pub.venue)}</p>
+          </div>
+          ${pub.doi ? `
+            <a href="https://doi.org/${encodeURIComponent(pub.doi)}" target="_blank" rel="noopener noreferrer" class="shrink-0 self-start px-3 py-1.5 rounded-lg border border-paper-200 bg-paper-50 text-xs font-mono font-medium text-brand-900 hover:bg-brand-50 transition">
+              DOI &nearr;
+            </a>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    // 4.7 Render Academic Tabs (Courses, Supervisions, Examinations)
+    function switchAcademicTab(tabName) {
+      activeAcademicTab = tabName;
+      document.querySelectorAll('.acad-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-900', 'text-white');
+        btn.classList.add('bg-white', 'border', 'border-paper-200', 'text-ink-700');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'border', 'border-paper-200', 'text-ink-700');
+        activeBtn.classList.add('bg-brand-900', 'text-white');
+      }
+      renderAcademicSection();
+    }
+
+    function renderAcademicSection() {
+      document.getElementById('count-courses').textContent = cvData.courses.length;
+      document.getElementById('count-supervisions').textContent = '25';
+      document.getElementById('count-examinations').textContent = cvData.examinations.length;
+
+      const container = document.getElementById('academic-tab-content');
+
+      if (activeAcademicTab === 'courses') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${cvData.courses.map(c => `
+              <div class="editorial-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <span class="text-sm font-semibold text-ink-900">${escapeHTML(c.name)}</span>
+                <span class="shrink-0 px-2.5 py-1 rounded bg-brand-50 text-brand-900 font-mono text-xs font-bold">
+                  ${escapeHTML(c.count)} Taught
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeAcademicTab === 'supervisions') {
+        container.innerHTML = `
+          <div class="bg-white border border-paper-200 rounded-xl overflow-hidden">
+            <div class="px-5 py-3 bg-paper-50 border-b border-paper-200 flex items-center justify-between text-xs text-ink-500">
+              <span>Total Mahasiswa Bimbingan Sarjana: <strong class="text-ink-900">25 Mahasiswa</strong> (STTI Sony Sugema)</span>
+              <span class="font-mono">2023 – 2025</span>
+            </div>
+            <div class="divide-y divide-paper-200">
+              ${cvData.supervisions.map((s, idx) => `
+                <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper-50/60 transition">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono text-ink-400">#${idx + 1}</span>
+                      <span class="text-sm font-bold text-ink-900">${escapeHTML(s.student)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-ink-700 mt-1">${escapeHTML(s.title)}</p>
+                  </div>
+                  <span class="shrink-0 self-start sm:self-center px-2.5 py-1 rounded bg-paper-100 text-ink-700 font-mono text-xs">
+                    ${escapeHTML(s.year)}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeAcademicTab === 'examinations') {
+        container.innerHTML = `
+          <div class="bg-white border border-paper-200 rounded-xl overflow-hidden">
+            <div class="px-5 py-3 bg-paper-50 border-b border-paper-200 flex items-center justify-between text-xs text-ink-500">
+              <span>Komite Penguji Sidang Tugas Akhir: <strong class="text-ink-900">${cvData.examinations.length} Sidang</strong> (STTI Sony Sugema)</span>
+              <span class="font-mono">2024 – 2025</span>
+            </div>
+            <div class="divide-y divide-paper-200">
+              ${cvData.examinations.map((e, idx) => `
+                <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper-50/60 transition">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-mono text-ink-400">#${idx + 1}</span>
+                      <span class="text-sm font-bold text-ink-900">${escapeHTML(e.student)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-ink-700 mt-1">${escapeHTML(e.title)}</p>
+                  </div>
+                  <span class="shrink-0 self-start sm:self-center px-2.5 py-1 rounded bg-paper-100 text-ink-700 font-mono text-xs">
+                    ${escapeHTML(e.year)}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // 4.8 Render Skills & Certifications
+    function renderSkillsAndCertifications() {
+      const skillsContainer = document.getElementById('skills-grid');
+      skillsContainer.innerHTML = cvData.skills.map(group => `
+        <div class="editorial-card rounded-xl p-5 bg-paper-50/50">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-brand-900 font-bold mb-3">
+            ${escapeHTML(group.category)}
+          </h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${group.items.map(skill => `
+              <span class="px-2.5 py-1 rounded bg-white border border-paper-200 text-xs font-medium text-ink-900">
+                ${escapeHTML(skill)}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cert-total-count').textContent = cvData.certifications.length;
+      const certContainer = document.getElementById('certifications-list');
+      const q = certSearchQuery.toLowerCase();
+
+      const filteredCerts = cvData.certifications.filter(c => {
+        const matchIssuer = certIssuerFilter === 'ALL' ||
+          (certIssuerFilter === 'DeepLearning.AI' && (c.issuer.includes('DeepLearning.AI') || c.issuer.includes('IBM'))) ||
+          (certIssuerFilter === 'Universitas' && (c.issuer.includes('Universitas') || c.issuer.includes('University'))) ||
+          c.issuer.toLowerCase().includes(certIssuerFilter.toLowerCase());
+
+        const matchQuery = !q ||
+          c.title.toLowerCase().includes(q) ||
+          c.issuer.toLowerCase().includes(q);
+        return matchIssuer && matchQuery;
+      });
+
+      if (filteredCerts.length === 0) {
+        certContainer.innerHTML = `<div class="col-span-full p-6 text-center text-sm text-ink-500 border border-paper-200 rounded-xl">Sertifikasi tidak ditemukan.</div>`;
+        return;
+      }
+
+      certContainer.innerHTML = filteredCerts.map(c => `
+        <div class="editorial-card rounded-xl p-4 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-bold text-ink-900 leading-snug">${escapeHTML(c.title)}</h4>
+            <p class="text-xs text-ink-500 mt-1">${escapeHTML(c.issuer)}</p>
+          </div>
+          <span class="shrink-0 px-2 py-1 rounded bg-paper-100 text-ink-700 font-mono text-[11px]">
+            ${escapeHTML(c.date)}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * =========================================================================
+     * 5. MODE KELOLA KONTEN CV (ADMIN PREVIEW CRUD TANPA CREDENTIAL)
+     * =========================================================================
+     */
+    const COLLECTION_SCHEMAS = {
+      projects: [
+        { key: 'title', label: 'Nama Proyek', type: 'text', required: true },
+        { key: 'tech', label: 'Teknologi / Versi (mis. Odoo 18 Enterprise)', type: 'text', required: true },
+        { key: 'category', label: 'Kategori', type: 'select', options: ['Odoo ERP', 'Web & Laravel/PHP', 'Integrasi & Maintenance'] },
+        { key: 'period', label: 'Periode (mis. May 2026 – Dec 2026)', type: 'text', required: true },
+        { key: 'description', label: 'Deskripsi Proyek', type: 'textarea', required: true }
+      ],
+      career: [
+        { key: 'role', label: 'Jabatan / Peran', type: 'text', required: true },
+        { key: 'company', label: 'Institusi / Perusahaan', type: 'text', required: true },
+        { key: 'period', label: 'Periode', type: 'text', required: true },
+        { key: 'type', label: 'Tipe / Lokasi', type: 'text', required: false },
+        { key: 'dutiesText', label: 'Deskripsi Tugas (pisahkan tiap poin dengan baris baru)', type: 'textarea', required: true }
+      ],
+      reviewers: [
+        { key: 'journal', label: 'Nama Jurnal', type: 'text', required: true },
+        { key: 'period', label: 'Masa Tugas', type: 'text', required: true },
+        { key: 'institution', label: 'Institusi Penerbit', type: 'text', required: true },
+        { key: 'sk', label: 'Nomor SK Penunjukan', type: 'text', required: true },
+        { key: 'description', label: 'Deskripsi Tugas', type: 'textarea', required: true }
+      ],
+      education: [
+        { key: 'degree', label: 'Gelar / Program Studi', type: 'text', required: true },
+        { key: 'institution', label: 'Universitas / Institusi', type: 'text', required: true },
+        { key: 'period', label: 'Tahun', type: 'text', required: true },
+        { key: 'status', label: 'Predikat / Status', type: 'text', required: true },
+        { key: 'gpa', label: 'IPK / GPA (isi - jika belum)', type: 'text', required: false },
+        { key: 'thesis', label: 'Judul Tesis / Skripsi / Tugas Akhir', type: 'textarea', required: true }
+      ],
+      books: [
+        { key: 'title', label: 'Judul Buku', type: 'text', required: true },
+        { key: 'year', label: 'Tahun Terbit', type: 'text', required: true },
+        { key: 'isbn', label: 'Nomor ISBN', type: 'text', required: true },
+        { key: 'author', label: 'Penulis', type: 'text', required: true },
+        { key: 'summary', label: 'Ringkasan Buku', type: 'textarea', required: true }
+      ],
+      publications: [
+        { key: 'title', label: 'Judul Artikel Ilmiah', type: 'text', required: true },
+        { key: 'authors', label: 'Daftar Penulis', type: 'text', required: true },
+        { key: 'venue', label: 'Nama Jurnal / Prosiding, Vol, Hal', type: 'text', required: true },
+        { key: 'year', label: 'Tahun', type: 'text', required: true },
+        { key: 'doi', label: 'DOI (opsional)', type: 'text', required: false }
+      ],
+      courses: [
+        { key: 'name', label: 'Nama Mata Kuliah', type: 'text', required: true },
+        { key: 'count', label: 'Frekuensi Mengajar (mis. 3x)', type: 'text', required: true }
+      ],
+      supervisions: [
+        { key: 'student', label: 'Nama Mahasiswa', type: 'text', required: true },
+        { key: 'title', label: 'Judul Skripsi', type: 'textarea', required: true },
+        { key: 'year', label: 'Tahun Lulus', type: 'text', required: true }
+      ],
+      examinations: [
+        { key: 'student', label: 'Nama Mahasiswa', type: 'text', required: true },
+        { key: 'title', label: 'Judul Skripsi yang Diuji', type: 'textarea', required: true },
+        { key: 'year', label: 'Tahun Sidang', type: 'text', required: true }
+      ],
+      certifications: [
+        { key: 'title', label: 'Nama Sertifikasi / Pelatihan', type: 'text', required: true },
+        { key: 'issuer', label: 'Lembaga Penerbit', type: 'text', required: true },
+        { key: 'date', label: 'Tanggal / Masa Berlaku', type: 'text', required: true }
+      ]
+    };
+
+    let editingItemId = null;
+
+    function toggleAdminMode(show) {
+      const banner = document.getElementById('admin-banner');
+      if (show) banner.classList.remove('hidden');
+      else banner.classList.add('hidden');
+    }
+
+    function openAdminDrawer() {
+      toggleAdminMode(true);
+      document.getElementById('admin-modal').classList.remove('hidden');
+      closeItemForm();
+      renderAdminCollection();
+    }
+
+    function closeAdminDrawer() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function renderAdminCollection() {
+      const col = document.getElementById('admin-collection-select').value;
+      const list = cvData[col] || [];
+      const container = document.getElementById('admin-records-list');
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-ink-500 border border-paper-200 rounded-xl">Belum ada data pada sub-CV ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => {
+        const primary = item.title || item.role || item.journal || item.degree || item.name || item.student || 'Item';
+        const secondary = item.company || item.tech || item.venue || item.issuer || item.institution || item.count || item.year || '';
+        return `
+          <div class="p-3.5 rounded-xl border border-paper-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-ink-400">#${idx + 1}</span>
+                <p class="text-xs sm:text-sm font-bold text-ink-900 truncate">${escapeHTML(primary)}</p>
+              </div>
+              <p class="text-xs text-ink-500 truncate mt-0.5">${escapeHTML(secondary)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openItemForm('${escapeHTML(item.id)}')" class="px-2.5 py-1 rounded border border-paper-200 text-xs font-medium text-ink-700 hover:bg-paper-100">
+                Edit
+              </button>
+              <button onclick="deleteAdminItem('${escapeHTML(item.id)}')" class="px-2.5 py-1 rounded border border-red-200 text-xs font-medium text-red-700 hover:bg-red-50">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openItemForm(itemId = null) {
+      editingItemId = itemId;
+      const col = document.getElementById('admin-collection-select').value;
+      const schema = COLLECTION_SCHEMAS[col];
+      const formContainer = document.getElementById('admin-form-container');
+      const formEl = document.getElementById('admin-dynamic-form');
+      const formTitle = document.getElementById('admin-form-title');
+
+      let existing = null;
+      if (itemId) {
+        existing = (cvData[col] || []).find(i => i.id === itemId);
+        if (existing && col === 'career' && Array.isArray(existing.duties)) {
+          existing = { ...existing, dutiesText: existing.duties.join('\n') };
+        }
+      }
+
+      formTitle.textContent = existing ? 'Edit Data Sub-CV' : 'Tambah Data Baru';
+
+      formEl.innerHTML = schema.map(field => {
+        const val = existing && existing[field.key] ? existing[field.key] : '';
+        if (field.type === 'select') {
+          return `
+            <div>
+              <label class="block text-xs font-semibold text-ink-700 mb-1">${escapeHTML(field.label)}</label>
+              <select name="${escapeHTML(field.key)}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-paper-200 bg-white">
+                ${field.options.map(opt => `<option value="${escapeHTML(opt)}" ${val === opt ? 'selected' : ''}>${escapeHTML(opt)}</option>`).join('')}
+              </select>
+            </div>
+          `;
+        }
+        if (field.type === 'textarea') {
+          return `
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-ink-700 mb-1">${escapeHTML(field.label)}</label>
+              <textarea name="${escapeHTML(field.key)}" rows="3" ${field.required ? 'required' : ''} class="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-paper-200 bg-white">${escapeHTML(val)}</textarea>
+            </div>
+          `;
+        }
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-ink-700 mb-1">${escapeHTML(field.label)}</label>
+            <input type="text" name="${escapeHTML(field.key)}" value="${escapeHTML(val)}" ${field.required ? 'required' : ''} class="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-paper-200 bg-white" />
+          </div>
+        `;
+      }).join('') + `
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeItemForm()" class="px-4 py-2 rounded-lg border border-paper-200 text-xs font-medium text-ink-700 hover:bg-paper-100">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand-900 text-white text-xs font-semibold hover:bg-brand-800">
+            Simpan Perubahan
+          </button>
+        </div>
+      `;
+
+      formContainer.classList.remove('hidden');
+    }
+
+    function closeItemForm() {
+      editingItemId = null;
+      document.getElementById('admin-form-container').classList.add('hidden');
+    }
+
+    function handleAdminFormSubmit(event) {
+      event.preventDefault();
+      const col = document.getElementById('admin-collection-select').value;
+      const formData = new FormData(event.target);
+      const record = {};
+
+      for (const [key, value] of formData.entries()) {
+        record[key] = value.trim();
+      }
+
+      if (col === 'career') {
+        record.duties = record.dutiesText
+          ? record.dutiesText.split('\n').map(s => s.trim()).filter(Boolean)
+          : [];
+        delete record.dutiesText;
+      }
+
+      if (editingItemId) {
+        const idx = cvData[col].findIndex(i => i.id === editingItemId);
+        if (idx !== -1) {
+          cvData[col][idx] = { ...cvData[col][idx], ...record };
+        }
+        showToast('Data berhasil diperbarui.', 'success');
+      } else {
+        record.id = `${col}-${Date.now()}`;
+        cvData[col].unshift(record);
+        showToast('Data baru berhasil ditambahkan.', 'success');
+      }
+
+      DataService.save(cvData);
+      closeItemForm();
+      renderAdminCollection();
+      renderAll();
+    }
+
+    function deleteAdminItem(itemId) {
+      const col = document.getElementById('admin-collection-select').value;
+      cvData[col] = cvData[col].filter(i => i.id !== itemId);
+      DataService.save(cvData);
+      renderAdminCollection();
+      renderAll();
+      showToast('Item dihapus dari daftar.', 'info');
+    }
+
+    function exportCVJson() {
+      const blob = new Blob([JSON.stringify(cvData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hasan-cv-database-seed.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File JSON siap-database berhasil diunduh.', 'success');
+    }
+
+    function resetDefaultCVData() {
+      cvData = DataService.reset();
+      closeItemForm();
+      renderAdminCollection();
+      renderAll();
+      showToast('Seluruh data dikembalikan ke isi Curriculum Vitae awal.', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * 6. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Project category filter buttons
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.proj-filter-btn').forEach(b => {
+            b.classList.remove('bg-brand-900', 'text-white');
+            b.classList.add('text-ink-700', 'hover:bg-paper-100');
+          });
+          btn.classList.remove('text-ink-700', 'hover:bg-paper-100');
+          btn.classList.add('bg-brand-900', 'text-white');
+          activeProjectCategory = btn.getAttribute('data-cat');
+          renderProjects();
+        });
+      });
+
+      // Project live search
+      document.getElementById('project-search').addEventListener('input', (e) => {
+        projectSearchQuery = e.target.value;
+        renderProjects();
+      });
+
+      // Publication live search
+      document.getElementById('pub-search').addEventListener('input', (e) => {
+        pubSearchQuery = e.target.value;
+        renderBooksAndPublications();
+      });
+
+      // Certification filters
+      document.getElementById('cert-issuer-filter').addEventListener('change', (e) => {
+        certIssuerFilter = e.target.value;
+        renderSkillsAndCertifications();
+      });
+      document.getElementById('cert-search').addEventListener('input', (e) => {
+        certSearchQuery = e.target.value;
+        renderSkillsAndCertifications();
+      });
+
+      // Initial render
+      renderAll();
+    });
+  </script>
+</body>
+</html>
