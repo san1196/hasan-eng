@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hasan, S.Kom., M.Kom. — Software Engineer & Computer Science Lecturer</title>
-  <meta name="description" content="Portofolio profesional dan akademik Hasan, S.Kom., M.Kom. — Software Engineer (Enterprise ERP & Web) dan Dosen Ilmu Komputer." />
+  <title>Hasan, M.Kom. — Software Engineer & Computer Science Lecturer</title>
+  <meta name="description" content="Portofolio profesional dan akademik Hasan, M.Kom. — Software Engineer (Enterprise ERP & Web) dan Dosen Ilmu Komputer." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Favicon / Browser Tab Icon: Monogram Geometris "H" -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23B45309' stroke-width='2' stroke-opacity='0.85'/%3E%3Cpath d='M19 16H26V28.5H38V16H45V48H38V34.5H26V48H19V16Z' fill='%23FAF9F6'/%3E%3Crect x='38' y='16' width='7' height='6' fill='%23B45309'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,6 +21,7 @@
       theme: {
         extend: {
           fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
@@ -29,15 +33,20 @@
               400: '#94A3B8',
             },
             paper: {
-              50: '#F8FAFC',
+              50: '#FAF9F6',
               100: '#F1F5F9',
               200: '#E2E8F0',
             },
             brand: {
-              900: '#1E3A8A',
-              800: '#1E40AF',
-              700: '#1D4ED8',
-              50: '#EFF6FF',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+              50: '#F1F5F9',
+            },
+            accent: {
+              700: '#B45309',
+              600: '#D97706',
+              50: '#FFFBEB',
             },
             teal: {
               700: '#0F766E',
@@ -51,7 +60,7 @@
 
   <style>
     body {
-      background-color: #F8FAFC;
+      background-color: #FAF9F6;
       color: #0F172A;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
@@ -107,12 +116,16 @@
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-paper-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="w-8 h-8 rounded bg-brand-900 text-white font-mono font-bold text-sm flex items-center justify-center tracking-tight">
-          HS
-        </div>
+      <a href="#top" class="flex items-center gap-3 group">
+        <!-- Logo Identitas Monogram Geometris "H" -->
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Monogram Hasan">
+          <rect width="64" height="64" rx="14" fill="#0F172A"/>
+          <rect x="5" y="5" width="54" height="54" rx="10" stroke="#B45309" stroke-width="2" stroke-opacity="0.85"/>
+          <path d="M19 16H26V28.5H38V16H45V48H38V34.5H26V48H19V16Z" fill="#FAF9F6"/>
+          <rect x="38" y="16" width="7" height="6" fill="#B45309"/>
+        </svg>
         <div class="leading-tight">
-          <span class="font-bold text-ink-900 text-sm sm:text-base tracking-tight block">Hasan, S.Kom., M.Kom.</span>
+          <span class="font-serif font-bold text-ink-900 text-base sm:text-lg tracking-tight block">Hasan, M.Kom.</span>
           <span class="text-[11px] font-mono text-ink-500 hidden sm:block">Software Engineer &bull; CS Lecturer</span>
         </div>
       </a>
@@ -166,10 +179,10 @@
             </div>
 
             <div class="space-y-3">
-              <h1 class="text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight leading-[1.15]">
-                Hasan, S.Kom., M.Kom.
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-900 tracking-tight leading-[1.1]">
+                Hasan, M.Kom.
               </h1>
-              <p class="text-lg sm:text-xl font-medium text-brand-900">
+              <p class="text-lg sm:text-xl font-medium text-accent-700">
                 Software Engineer &amp; Developer &mdash; Lecturer &amp; Assistant Professor
               </p>
             </div>
@@ -456,8 +469,15 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-paper-200 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
-      <div>
-        <span class="font-semibold text-ink-900">&copy; 2026 Hasan, S.Kom., M.Kom.</span> &mdash; Seluruh data disusun berdasarkan Curriculum Vitae resmi.
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F172A"/>
+          <path d="M19 16H26V28.5H38V16H45V48H38V34.5H26V48H19V16Z" fill="#FAF9F6"/>
+          <rect x="38" y="16" width="7" height="6" fill="#B45309"/>
+        </svg>
+        <div>
+          <span class="font-semibold text-ink-900">&copy; 2026 Hasan, M.Kom.</span> &mdash; Seluruh data disusun berdasarkan Curriculum Vitae resmi.
+        </div>
       </div>
       <div class="flex items-center gap-4">
         <a href="https://www.youtube.com/@HasanEduTech" target="_blank" rel="noopener noreferrer" class="hover:text-ink-900 transition">YouTube</a>
@@ -605,7 +625,7 @@
 
     function openMailClient() {
       const email = getDecodedEmail();
-      window.location.href = `mailto:${email}?subject=Korespondensi%20Profesional%20-%20Hasan,%20S.Kom.,%20M.Kom.`;
+      window.location.href = `mailto:${email}?subject=Korespondensi%20Profesional%20-%20Hasan,%20M.Kom.`;
     }
 
     /**
@@ -920,7 +940,7 @@
           title: "Odoo 17: Konsep dan Implementasi Pengembangan Modul ERP",
           year: "2026",
           isbn: "978-634-7597-56-4",
-          author: "Hasan, S.Kom., M.Kom.",
+          author: "Hasan, M.Kom.",
           summary: "Buku referensi teknis yang membahas arsitektur Odoo 17, konsep ORM, perancangan tampilan XML, alur bisnis ERP, hingga implementasi pengembangan modul kustom secara praktis."
         }
       ],
