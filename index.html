@@ -253,12 +253,21 @@
 
               <!-- Profile Photo + Heading -->
               <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-                <div class="relative shrink-0">
+                <div class="relative shrink-0 group">
                   <img
                     id="hero-profile-photo"
                     alt="Foto Profil Hasan, M.Kom."
-                    class="w-24 h-28 sm:w-28 sm:h-32 object-cover object-top rounded-xl border-2 border-paper-200 shadow-xs bg-paper-100"
+                    onerror="handleImageFallback(this)"
+                    class="w-24 h-28 sm:w-28 sm:h-32 object-cover object-top rounded-xl border-2 border-paper-200 shadow-xs bg-slate-900"
                   />
+                  <button
+                    type="button"
+                    onclick="openAdminDrawer()"
+                    title="Unggah / Ganti Foto Profil"
+                    class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-white border border-paper-200 shadow-xs text-[10px] font-mono font-semibold text-ink-700 hover:text-ink-900 hover:bg-paper-50 transition"
+                  >
+                    Foto
+                  </button>
                 </div>
                 <div class="space-y-2">
                   <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-900 tracking-tight leading-[1.1]">
@@ -681,10 +690,10 @@
 
       <div class="px-5 py-2.5 border-b border-paper-200 bg-paper-50/70 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2.5">
-          <img id="admin-photo-thumb" alt="Thumb Foto Profil" class="w-8 h-9 object-cover object-top rounded border border-paper-200" />
+          <img id="admin-photo-thumb" alt="Thumb Foto Profil" onerror="handleImageFallback(this)" class="w-8 h-9 object-cover object-top rounded border border-paper-200 bg-slate-900" />
           <div>
             <span class="font-semibold text-ink-900 block">Foto Profil Resmi (Web &amp; CV A4 PDF)</span>
-            <span class="text-[11px] text-ink-500">Ganti foto formal jika diperlukan (tersimpan lokal &amp; ikut diekspor).</span>
+            <span class="text-[11px] text-ink-500">Ganti foto formal Anda (JPG/PNG/WebP, maks. 2 MB) — tersimpan lokal &amp; ikut diekspor.</span>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -744,11 +753,84 @@
 
   <script>
     /**
-- =========================================================================
-- 1. KEAMANAN & UTILITAS ANTI-XSS / ANTI-SCRAPING
-- =========================================================================
+     * =========================================================================
+     * 1. KEAMANAN & UTILITAS FOTO PROFIL / ANTI-XSS / ANTI-SCRAPING
+     * =========================================================================
      */
-    const DEFAULT_PROFILE_PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFRARgDASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAMBAgQFBgcICf/EAEcQAAEDAgQDBQQGBwYFBQEAAAEAAgMEEQUSITEGQVEHEyJhcTKBkaEIFEJSscEVIzNicrLRJDRDosLhNVODkvAWF2N0s/H/xAAcAQEAAQUBAQAAAAAAAAAAAAAAAQIDBAUGBwj/xAA3EQACAQMDAQUHAgUEAwAAAAAAAQIDBBEFITESBhNBUWEHIjJxgZGhFLFCYpLB0SMzNFJywvD/2gAMAwEAAhEDEQA/APmFERfZZzoREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBETc2UNpLLJCmhp3SGxc1g6uVMrYT4zd/K2wUEji8F3eF1zrY21Xkfaj2jqlLuNKab8Z42X/inz8+PLJnUbTO8zN7mKMAAd8/n0spGU4ymSSBgaTpZ61PfZSWkHvL7/AHQpWTzFwGpLTzO68yrdptWrTc53M8+kmvwsIzFQgljBt4aGFw8Ubi7k3PYn0VZMLAZnySNasaOeeOQNyAEO2udL8gsmkrYYw4vkkI3LS659Aq49qdYTyrqf9TI7iH/UxJaMNNmyNLul1jvikYfExw9y2Ub4q1zrR923q65/AIGzQvIY5r43aAPtr6Lo9K9o+q2bxcYqx9dn90v3TLU7SEuNjVIs2pihf9kwyk7HYrDc0tJa4WIXsOgdqLDXIZoSxNcxfK/yvVGBVoypvcoiIujLIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAFk08Jyd6QNvDf8AFQQszyNb1K2UkjdWNIAt4jb2RyXmPtH7R1bCjGxt3iVRPqfio8bfPff0My0oqb6n4GO2la/2yNRZzXX+KRUTQ3uo4n76ki9/RdFwbwxX8S1rmUwMdKwgPlcDY+nUr23h3s3wajpw10XeSm13u1K8Aq3MKexvqNpOqs+B4RhvC1ZiEesPivoQLfFb/DOzTFql4cIAQeugX0hhPDtBTRtbHTt028IW8pcNA/ww33LDleN8Izo6fFL3mfPOHdmFZHGfrMGUNJzAjdc5xLwg+jfkhoHutzc22Y/0X13HQRubllaC08lhYtg9LUwuDqeNxFrEtUK4fLJdpF7HxeeHn2zS0s5dvlIsAPwKsjpHUMzh3fIgRvjGnwX1JjXCFG9jpGMYwnUjRcJiPAIle4PimDTqHRm4943CyI3kcbliWny/hZ4RijxfWFjDa9hyWC2XODDKNN2u5hevcS9l831TvKN7i8a2cNHLyjFMPqcNq3w1MTmPZewPks+y1Gpb1o17efTOO6aMKvaygsTWxiPaWOsfUHqqLKmyzRuLfabZwHkQCsVfTnZLX1rmnxrS2mtpL18/k+TQV6XdzwERF05ZCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAyKRvhe+wuLAXW3wiidVyx0zWl5kcLm1gf8Ay611B4SxpaDz6r0rs1wkVGKxTyxeFozAlfL3bTU/1usV6vhF9K+Udvy8v6m9s6XuxieocEYTDheG09FDGGBoF7fMrtaeIAgWWqwyC1rC/Vb6jZqLjVeeVH1PJ1FJdMUjY0DBcXW7pY45Iw8c9lrqKIl1rW9y28UTmNHWymCwTN5JWwNItYKjoBbUXt5KrZS063VXSgmw1JV7KLLUjX1FIzNfKBbcWWsrWBtwWghb6SNzwdCPctViNK46i5N1ZluXYPzOdrKeN7SMotsQvKu1rguLFMLmqKSFgqmtJadiV7BUscPCR71psTp88ZBFwRZTTk4yyRVipxaZ8cyUclBW5JhYnQj7pGmqxJ2hshA2OoXqHa1w66mmkroWZW5vFbkvMXlz4LuHiadSvVfZzrLs9VjRb92r7r/fKf8Ab6nKX9HEX6ESIi+jTTBERAEREAREQBERAEREAREQBERAEREAREQBERAZ2GRiSoiuAQTYedl9CdnVIyDCoXkWe8An+i8F4XZ32IRsAuWm6+jeFY+6oYiWfZFgF8n9trZ2mr3FL+Zv6S97+51Gl+9FM6+idHGzM5wHmVl0+PYNC+0tSxpG5JC5CrbV4hViKMubGNLB1hbr5rqOG+F8PY5jqiJkh5hwuPmuRjGC+I27c3wbNvHOBUxa1jjM4/dC6HBuNcIq42Oax7cxsczdj0WFUcO4MKYNFHFl/dGy1smAxU7Xvog05vFrrqrrmo/CiiMHLlneOlw+ujux2UOG4UAEFOTnLPKx1C5PBaioZIInmzrbLPxMyNbmdm8lb71NZwXO6aeMmyrMew6kbaQtA525LRV3GXD7HBktbA0nq4fNaqqwh+IgibNkcN7pQcE8Pgd3JSd6+9yXG5uqozUuUUSptcMvl4gweqbennZJ+8w3aseSSCpiL4HtcOduSrinAuEQ/raEPpZBzY42PqFydfS12FTPdFIQAc2mt1DjCTwiE5pb7mJx5hTavDJxlzXbqLL5mxWldRmWJ19H5d/NfWNdJ9Zw4PLQC9mo3XzBx+0RYzNEBY964ldn2Bt3c63bw8nn+lN/2NVquFBtHOIiL6pOYCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCuhjkmlbFEx0j3mzWtFyT0AG6tXqn0fuE5MWrq7Hpbtgom9zERuZXjkeVm3+IWm7QaxT0bTqt7UWelbLzfCX1ZkWtB3FWNNeJyvBuHV1FxdS0uIUVRSvlacrJ4iwnS+x9F9IYHRudEGtFwAFSekp6vC44q+NktVQEdzK8Zn22uCedtFu8AiDY7nW50Xy72q7RLX7qN33fRLpSazlNrO6+mDrLKz/TZhnJpMRl/Q7HzFu2oHVaB3EvFmJYdX1eE0LQKKIyD60CDJbfJGPLrqvUzhbKu7nsa71CnpsDLCGimhe3zGq5mM8PdZM9xytng8a7OuMOLOLscpcLgbHG5sT31cr4GsYwgaZSyxAO2tzqvVuEsSq6qomw6ujdFWwauadQ9hNszSNCL+9b+iwSlhcclDBETvkZa/qthJDT0EV4oo2PO5a0BX6sotZSwW6UXD3W8mtjjDcTvvZbDGHRvgFtwFhUgDp8ztSSsvEcphOl1irOGX3yjArZBRYRJXSOyxRxlzja5sOQ815VxxxhxPgNFSYz+i2ihmmLHtec8sQtcXZoLnoSvZcLcx0RhlaHNPIi6pX4HRSscBTQOadcrowR8FkUmuWizUT3WcHg/D3H/ABLiuG1WNz4JH9QgkyF9M4xykdQ3Z1tLgFdJguNwcRw5opO8AO5blcPJzeRXfS4ELFkdDRsbtdrAFgM4bgp6l1X3TBLzLRZUzkm8pYEYtRw3k5+upWwU7WtFmtFl8r9oDJZeL8RjZG94hkIOUE25k/NfX+Nxj6udNtVzdFRU9HRTRYZBFFVV0meeVjQHG/U9dLLqeyXaSHZ+5ldypdcunCWcctZecPwRg3lk7rEE8HyCi7Ptk4cm4c45q4XU/c01VappiBZrmu3t6OzCy4xfVGm39PULSndUvhmk/uuPpwcjVpulNwfKCIizS2EREAREQBERAEREAREQBERAEREAREQBERAEREAXZdkeMnDOJ2073hsNY3uzfbMNW/mPeuNV0Uj4pWSxuLXscHNI5EbFazWdNhqdjVtKnE018n4P6PcuUqjpzUl4H1fTVoa0Zr25FZDK5omY0AO5lcbwZi4xjBKeeSwmcwCRoOzuY/P3rdOhkAzxuu7zXx5Xt3Rqypy5Ta+x2lOr1wTR3FBWsI9m9hd3ksl+MNL2RQ5Wm13ZtgF52ziA0Z7mXRwDrXOmytq+KsOY8MZPeRwsQep3VEaGRKvhHo1NNTyB0krwH3u0H7Q11KGopReSF4AY6z9fUW+IXBDiCktGz6wGW2J3JtzR2P0zYTIaluQgutfmT/urndbcFHe+OT0aKvjmBjt7Ol7352WsxKaIPOW5dytsVzOGY0x7cwmZcu8Qv9na6pU4j9Zla2MXyHQ3122VmVLpZejV6lsbOoq4y/R2ywqysOQhrifUqCSMgkkkk81A9hBDGML3uNmtGpJOw+KQjllVSTUTxntzxAz8QUlAHXFLT5na/aebn5ALzxd32vYPU03HuM00pDqqmqO6kA2Nmttb3ELhCCNwvqjsHd2dXRqNG3llwWJLxUnu/u84Zxl51Oq2/EIiLszFCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIr4oZZTaONzvQK3Vq06UXOpJJLxeyJSb4LFlUFOZCZXDwt2HUq6PD5bgy2Y3nrcrZwMDWhrRYAWAXmHbTttQp2ztNPqKU57OSeVFej83+PsZlvbtvqkj2/sD4eGN9nVW6AhtbBiMjmOPO7GeE+RW9MU0Er4J2OimYbPY7cFPohVLDRYrhp3+sB497R/RexcYcG02Lxd4B3FU0eCUDfyd1C8MrW6msrk3FCv0PD4PC8cwynr4HMfdjnbOGi4fE+D8SbMJKefvLG/mQvVMbwbEMKqfq+I0xuPZdu1w6g81hMcGi3iaByIusHEoPBscRmsnlEuB8QQzB8YeSLm1yR0WK3BuIPrJDmv1IuBcr1meo7txawR266gpTSsLgS1t/wR1ZlKoQOa4fwDE2xtZUzGNl7mx1K7fDqRkMdmNF7WuVDGbvFmOcLrOYJSALZQ4hrWtFy48gBuT5BUbz5LyShwWVFhoDd3PyXedmvBsokjx3E4iHWzUkLhrf8A5hH4fHotvwF2fiAR4ljcF5zZ0VI8XDOhf1Ply5r0h0DKeB00u4bcrNoUVB5ZgXFx1e7E+JPpNYUcO7X6qoawiPEaOKfNyMjP1b/fYMK8lxCgZVXkhsyYbjk7/dfSn0paOOppqHFHftY5nN9WuH9QF86ytIeT0K3mnandaTcq4tpYkvs15NeKNdKEakcM5mRjo3lj2lrgbEHkqLoKinhqm5ZhZ42eNx/VYMmDVNiYS2UcuRXumi9v9Mv6aVxJUqninx9Hxj54ZrqltOL23NailnpqiA2mhez1CiXbUq1OtFTpyTXmnlGO01yERFcICIiAIiIAiIgCIiAIilip55f2cbj58lZr3NG3j11ZqK820l+SUm+CJFmMw+UnxuYwetysqKjpmbsdKf3tvguT1Lt5o1isKp3j8ob/AJ4/Jejbzl4GpAJNgLlZMNFK8Xd+rb57/BbVjQ0WY1rB0aLKoGi4XU/ahc1YuNlSUPV7v7cffJkws1/EzFipImfYznq7+iyow7RocWtG9lVrS54a3dZJjDW2tp+K85vtTvL+fXc1HN+r/ZcL6GXCnGHCMfLmPkpI2EnbRXxtF1cXhtiRz081g4Kz076OWMHCuOXUtzaqiu3+Jpv+BK+zcLnhrqVugJI2XwV2YVQpeP8ABp3EAPqWxE9A/wAP4lfa2AiejeA8mxAVxLMSlvDNxi2BUeIU76app2TRu3a4beY6HzXlnGnAFfhQdWYTDJX0g9uIC80fnb7Q9NfIr2qklbPGMwBK5ntO484b7PcFGIY7VPL5LimpIrOmncOTRyA5uOg+Sx5xUtpIv0qsobxPn6YxB/ipZD/0ipY4727ujf8A9lvmVouGuMOIe0TtJqH4fw53NJVO0iph4aew0c95sCTzOmuwXeOw7EIjVCvgdh0dFEZqyerbkjgjH2nHn5AXJOgWBUoyjLGDaUq8ZRznBrKSmqJp44IoyZZHZWRsGZ7j0C9m7P8AgWDB8mJ14E+JEeC+rYL9OrvP4Lhuwfjfs/xLGJcPgfNTYw55ZTzV4a3603/47GzD+4dfM8vdw0bXtbkr9Ol3fxcmHcXHXtHgiZG1uvzWk4nrQIDCx2+62mJTmOMtZuei540E1XLmkuBqdVl0o79TMKT8Dwr6RsTX8MZnG3duYR5kuAt818yVhLZ3L6n+lNGyj4KaHi0ktbFG0X6XcfwXy5VtznNYXV2ruymPBjtPmNFPFIWEHlzULGm91eL3VoqNi2S7bGzmnkdljVGGYfUEl0PduP2ozb5bK2nkscjj6LJa7lyWfZajdWU+u2qOD9HgolTjLlGnqOHX701Sx46PFj8QsCownEIAS6nc5o5s8X4Lqg+ykDxyK7Sy9pGr0MKr01F6rD+6x+xjStIPg4Mgg2IsRyKLta2jpKtv9ohBdye3R3xWjrcAmZd1K8St+67R39CvQtH9oOmX+IV33U/Xj+r/ADgxp2048bmmRXSxSRPLJWOY4cnCytXdQnGcVKLymY4REVRBJTQSVEgjjFzzPIeqzBQMY79ZKHeTP91l0EYgprD23DM7+isaMxGq8N7S+0C9ndToWEummts4y35vL4Xljw3NjRto4zIthjjiHgYB5kXKmbmPNA0Ab63V7be9ec3F1XupupXm5Pzbz+5lRiorYZdgq2tsrgqOOqsElp30KtO/ojjsqbqCRFiNLA4xzB8T7+05uh96zG1EErbxytcD0KwXMD9CLhQ/oqCV+cNMZve7DYqNyTZvlZGDY3PIKJpL353alRtiDTbe2l7qVotZSDKp5XxStlicWvYQ5pHIjUfML9BuFJosX4foMQaQ4VNNHMCOeZoP5r894PbF+S+x+x3jPCME7CMGxrGKzu46WJ9Ll9qSV8b3AMYObrW9BqbBVZDO9434qwvgThioxvFXXDfDBA02fPIfZY38zyFyvibjPimt4z4vnxXiDEHGonN2sa0ubDHfwsY3kBf89Tdd52i4hxP2k4ieIauikGHR3jw6ia45Q08/MXHif9oizdBceIYpTYphWMvGIskjqAbkkWv0I8vwVuq5QjlGXZUoSmuvg9R4B4k414XbLHgWN0tHBJdx76lY8tbfcdBfTcrt63jXi7GqCTD8ZrqSrimaY5GCNxDiRtZziPXkF4tgeIOeGjNbYjXa22/T4DUrtsFbNPYA3aRaw2tvbX4677nTRYneTXidXb2dnWeHTNBinD7Kd/fU8r4muu+zmHLYHcEDQeenvXsvYL211WHVEHDXF9e+ow+SzKaumdmfTnkHO+1HyudW+m3BcTVMdNQkvcCXDMb636HXf1OnQFeZYVJVVOMTwwsdJBI67i1pcY3feH5jmPMBXKVVzeJGFrOmUKEVKjsz9JCyOUB+jgRcEG49VbGzQttboV87fRy7VX0dRFwDxZMYnsd3WHVMzvZPKF5PI6ZD526L6P06e4q88x2OXwfK30zcQJxLAsK2IEtQ/wA9mN/1L563GuxXq30rsS+u9rdRS5iWUNLFANdiQXn+YfBeUHZXWQRvjtq1WDNe9lNfda7E6CpqpA6Otkjit4oxp81SwT1FbSQ/t5mNPS+vwCy6OcTwh7Q6x2utfQYTS05B7rM7m52pWzZlaAAMo6XRZBeDfyVc3RRucNbqjToqiCYOI5qoeRzUV0LxzQkrVRw1Ufd1EYeOR5j0K0Nfg80Ti6mvNH0+0PdzW7D7oX2XR6F2qv8ARZf6Msw8Yvj6eT+X1yWKlCNTk5OSGWMXfG9o822RdPO5sjnRyNDmvbqDzReiWXtSt3B/qqLUv5cNY+uDFlZyz7rMGNxMb78mlRxkWCupDma4HeyjjPhAXiyNhgmJ1VzCorknRXsUjBPvqrTr6o0iyodtUBGd1S+qq4C6gkkdHKzWwJsoJMtjeunkpR4RZWNdoCquQgXuVUOtzUd7bK4WQkyG2DvCbr1HsRwJvEz6qCqfJUx0DwYqR1+7/Walztdrt9kWzHc20Plcdr7r2r6IFdFD2oT4ZMfDiFA8NHV8ZDx8syqTwEfQ3AHCccWH1Eda3vHl9wXDW3L4fJcf259lVFxHw5LNRQMZiNMC+B4bv1afI/ivcII2xykNFgQrJ6ZkrXscLgp3mXh8FUZSi+pcn5pllRhda+mqGOZJE8tc1w1BB2XofBFb35a2+YnQDfn/AF67nyCm+kxhMVD2u4jh0LY43Php549gDnZ4rnyIvfzWNwvw++KiZLSYm10wB2hzNd6ZuYG4Iv0uFgVIqMsHYaXOdXE4rYh7TaksDYw7cZiQb387/a9fhova/o99l0EPAlNilfAHVuID6w7MNWtd7I+Fj714FxHT1tVjNLBX4g2ZslQyN7pow0NaXAXJbyAPw2X35gFFFRYdFTxNa1kbAxoGwAFgr9v7icjW67cupUUVsfNfbt2aOMP6Vw6G1ZC32QP2rR9n1HL4LoPo9dtUOJRQ8IcZVXdYowd1RVkzrfWbaCN5O0g2BPtbHXf2zivCYcTw90TmAu5L5g7beyiRzKjGMKayCqjY58rXeFkoAuTfk63PY89bFZL99ZRoM+DPK+1fEf0t2mcR1wcXNfiMrWE/da7KPk1c2dBZRxHM3MSSSLknmryeaggpdVacpVo9dEUAkvppZWOdY2F7pfXRWyvDcoI8RNggKjXorxb0Vg2V17IQXE6b2Vjni+6ONtFA9x2RkkmY3vdHPUOa6XUEhz807fIFFHGf7Q7yb+aIiGjFpHDvdL6q1hIcR0JCrDZsosbq12lTIP3lAJLqRhUN9bK8FSSZDHaK7koWnmpAdFJBQhYtcD3RI3Gqyz1UUzcwIUMF9JIHxNPkplgYeS0OjP2Ss0HkiAVpdrawsrjpqo3boCeI6rs+x3GRgPalw1ij35I48QjjkP7kn6t3ycuIjOyyMzmtzMNnt1aehGyDhn6ZQm8hB3BspCLS36rnezzGGY/whhGNMcHCtoopyR94sGb/ADXW7xSqjoqOaslNmQRukcT0aCT+CttblSXgfHn0uaeKs7UamajLnSCCGGQgaEsbqGnmRcXC0HZ85zKHI4gDrc5SPyF+f2T5LM4nmkxjE5q6o8clVMZZLm13uJNnfdeL2B2NlPglMIfZDrk8m6kjfT73UcwsOUupnoNpZK1UUvLc5PtEjP17wh1+elj/AOf/ANG6+wvo98W/+sOzPD6yeQOr6T+x1uupkYAA4/xNyu95XyhxfTd5MHgA6aAajyt5dPe3ovSfob4y+i4xxbh57j3NdSCpY3l3kTrE+9rz8PJXKT8DS65Qz768D6kl1cAuB7fJIKHsq4krnNAezD5GsP7zvAP5l3ztZF419MHEfqfZDU01xetrIIN+WYvP8iyocnLnxlELNAvoFc7dWt0ARzreSrIKpdWNfe5VR0QFd/VQg56k/dYPmVJI4MYXHYKylaRECb5nG5QE49yH3Kl1a86eakgte7konHQWVHu81GXaqkkvHmR8ULlG09ElfZu9uSgkpAQXyu8gNEUNK7+zSP8AvOKKAWROu4dVZObVh5XaCqMNnaHVUrTaWF99wQbJ4EEwOiqCrAdFUnkpJJWnkpWnTbVY7XaKRrualEE3oqHVWtJVw80Bin9VWA8pB81mNOm6xa5pLA5o8TTdTQPDmAg7hQiSVWHfdVurSpILgQHWvcLIY4lqxRfTzU8R0Qk+zvoc42cS7LW4dI+8uFVktNa+zHfrGfzOHuXfdstWaPs5xyRrsrjRuYDa9s1m7c9187fQjxv6txljeAPdZlbSMqYx+/E6x/yv+S91+kLIY+zPFXAkeCPZ1v8AFZz5Kl8l+3Wa0M+a/c+cnU4MjSRo1gFiM1mf64+h3as2CIRggjawIc7boCen3X/FI23y5d8xLcpt4ueX7r+rToeSkYQAMpAGpBa24tzLRzH3mctwsBHpcnk0nEUWdpc7fW+ZvxuOR6j0cFkdhdWcO7buHHagTyy0ztfvxO399vXQquLgGP3C1nf9uvP913uK0fB1Q6i7U+F6hpADcVgANrWBeGnTludORuFXT+JGq1Sn1UJfI+64zmu5fM/04cVAo+HMFaTmkmlqnDyaAwfNxX0tD4YLlfFf0u8VOIdsD6IOvHh1DDCBfQOdd7v5gsyPJwR5JyUUg96kKtKrIImg3UoNk9AqOI3QENU7OWQg+0dfQLIabDRYlOc8z5TyOVvuWSDoiDLi5RPeqvcoJX21RgtkerL6qJz9d1Vp0VJJI02UdU4CInZXA2WNiDz3JA56KGCWLw0MYPMXRUqDljY0cgiMEbbEq2s/Zsdza4JaxuEqSDTO8ggLmnwq5QxOu33KXkgLmnRXByj20uqgqQZDHdCrwbhY7XKVpQF7hcWWPSnI58J+ydPRT8lBUXZKyUfwu9EYMrkqHqqA3Gm6rvspBQqSI8lEqsNjooB6D2CY3+gO2PhqufJkilqxSzEnTJKDH+JB9y+ufpHX/wDarGTzbCx219pGcl8GCaSBzKiFxbLE4SMIOoc03B+IX3L2r4nHj3YFXYzEbtrMFbVNINtSxr/xU43LtJ4nF+qPFG+x4reyM2ba3LN1b0eNRzVxLr65r5he5s7NyueT+jtnKCJ/6qNwvq3M3Lr6lv8AqYfcrg4ZRYttl/ibl/1M8t2rXHpZhYs4d265FtT7Onnpy/eby3C5SSd1FxFhlaLh1PWwS9fZe0789BvzHousr2lzSLHNcD2tb8tev3XbHYrhuKw6Kne8Gxa24sLbHl01+B02KmLw0Yt5HNJo/QSRwEAA57L89+17FG4x2r8TYix2Zj8QkYw/usOQfyr7gxDiCKl7PzxC947qDCvrhN+kOf8AGy/PMSyTySTym8krjI89STc/MrYJYPOS8kqgKoSqXUkF+hCgrJC2PK323GzfVSk6HosTN3tZe92xj5lQwZMDGxxho2AsrybBWZvIq1zjyUgo93uWJO7zUsrisOdzuipZJRrruUzNeiw2Fwd7JWZHoy50UIFSdFi1RLpI2dXBTTPymyxWHPWM6C5RgzJnAPGl7IoZZBmRQCt+VlbMP1brdEcS06q15u02KkEVK67B6LKC19K7xvZ0KzmHkoQLiqXCqrTopBe13JSsPvUAPqVe11iiBkA3sqSND2Fp5hWNN1dfVSCymeXMyu9ppsVPfmFivJjqA/7L9D68lkA3GvRAVG5I1Vb6qg1VOaAnBuzZfUXAONfpn6IOJ0z3h0uGUVZRP52awF7P8rh8F8tN1abL1bsN4gFPwH2j8OTP8M2DSV0Iv9prHRvt7nM+ClFUeTd0kgfRQm4N2Mv9kE5RYH7rujufNTC9xbMXF1xlFiXW1IHJ/UbOWuw17hh1LmLv7sy+cX8OUf8Aczy3CzGvBBDrWsAQ46W5Anp0fy5rXHpsXkTW7sXyZcpOg8OU7kD7nVu7TqFxnF7M0Twb3OhBNztz66c/tDzC7OoLiCbuLs3kHZrfAP8Ak4LjuK9IrtyluXloLX5dBfl9k+RUFFxvTZ7Rx9xK6D6JVDLnAmxHD6SgFj1IDv8AKxy+W4dt16JxxxD9Y7CeCsDbIHFtdVueOgicWt//AEXncejVsk84Z5vWj0za9WXG97pfqqDUnRUJ6bIWyk7xHE519gooBkjGmp1cepUdS7vJmQj+J35KY6NsoBR5PVQvebaEqr3G6iebjqgLS9x5n4qzM6+l1V2nNQl1ioYJCfM3VA4g3vfyVl7hUDvGAoBSR1rqOlcA+SQ8hYJM7dMOYHjMet7KAZEMeYd49FdPL/hs1POyKoBhbKy41uo5IpGi7DcdCooiYpSy+nJZRks3XdQDWBwZVagtzbgrOidssSuc24eNCCp4nXAso8QZXvTRWjUBVVQKaKocL3CtKtQGSw2CvB52UDDpZSBSgXTNEkZbtfY9CraZ+dmujho71V4Nx0WPL+pqA/7L9D6oDKv8EO3qrbghXdEBew6K6HEqnC/rclMbfWaOaklBNgY5G2d+R9yjaddCo6puaNw01CMmLw8ns9Cb4dSkDeJhblde5yi5B5O6jmp4ZxdupGhIIGnnYfi34LVYJVR1GAUUzHNyup4w7SwBAtZ3w0csxj7nxg5ifFc2N+V+jujua1+D0qnJNJo2MpBhJswNDOZu3L682dDu0rlOJw50b75rgm99Te3P963ucNd107HOLRlzbkgtHivzIHJ3Vuzhsud4iY0Ur3DLlDLix8OW+hH7t9ubTpsoLlRZgzzaWsnnjhonuvDSvkMQvtnILvmApWnSyxKfWR7tdXHl5rKBs1Z8F7qPNa8uqpJ+pcDYWCtkcA0k6WQ9Fg4nKbNgafE82PpzVT2LQonPkL5so8TtLnksktl52+KshbkjDQ3QK8uHQoCMxvO7m/NWPjd98fBSOcNdfRRPdqgInx6G8g+H+6jMbebz8Fc92vVWEqkAtYBq5xUYyh+l0c5UvpcFQCGqfZpssika4wNa3wjmVg1Ru6wWfRPBi32RAnyxwxl5+J5oopB3rgCLtHVFO4FQ0WDrbKhN2AqQ+JtlC0WYR0QGHVgFpUlG+8LTfXZW1BFioqF3tNPIqkGzjPyUgsoIyVM2yqQBVjrX9FIdVG8aKQVYQCpGHRQNNlKDooBkMcrahgkicw7HX3q2MqS4GhKqBBSSFzcrvbabFZF1hz/qahso9l2jvyWU11xooBe0pILtVoVztlIO14ArjLgLqZzy59LI5rQPaaw66feG+i6KGUENILLWNjuMvl1b5bhefcD1Hd4vNSkgieO4aTa7mm4seRtddxTucHNs43L9wLEn8neWxWFUWJM7fS6/eW8fTb7G5p33Ba6xuACHOsPIE/yv5bFabjN3dYLUzOJDgCLuFjm53HJ/UbOGoW1pS3K03AABOjbgDmQOberdwuY7S5+7wplODYyva0jPc5RqBf7TdPC7cbFURWWkbK6q93bTn5JnB0zSGgWspxso4hYKSy2CPNmHENbclaumJqKl0x22b6KXFp8rBAw+J+noFfSMDIgBoo8QTkq0u3VSd1GTspBRx8lE8q9xUTzY6KARm6sLrI92u6glfrZUsFxdcpew9ysajyLFQCG2eY67BZNBYPcPiFjwavcfNT0X7R6IGe09AitFwiqJKR7e5Ru5oiEIwqn2SoaP23oipZJsYdwp2IirRDLjz9FY/wBlERAiClb7KIoQJIuSlKIpQMSv/ur1PB+zCIniCQbhX/eRFIJsA/49T+jv5SvSf8Wb+OJEWLW+I6vQv9l/P+xtaL+9Rf8A3D+C4jtK/ueD/wDW/mRFRD40bPU/+DP5L/1OUj9lSD8vzRFneBwJqK7/AIk3+FZ42CIqUCrlG/dEUgtOzvRQu2RFSS+EYzuagl5oipYLmclSfmiICOl2d6lT0f7VyIpQZnH2EREZB//Z";
+    const DEFAULT_PROFILE_PHOTO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0F172A"/>
+          <stop offset="100%" stop-color="#1E293B"/>
+        </linearGradient>
+        <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E293B"/>
+          <stop offset="100%" stop-color="#090D16"/>
+        </linearGradient>
+      </defs>
+      <rect width="240" height="280" fill="url(#bgGrad)"/>
+      <circle cx="195" cy="45" r="55" fill="#B45309" fill-opacity="0.14"/>
+      <circle cx="35" cy="235" r="65" fill="#0F766E" fill-opacity="0.12"/>
+      <!-- Bahu & Jas Formal -->
+      <path d="M36 280 C40 218, 76 198, 120 198 C164 198, 200 218, 204 280 Z" fill="url(#suitGrad)" stroke="#334155" stroke-width="1.5"/>
+      <!-- Kemeja Putih & Dasi -->
+      <path d="M96 199 L120 258 L144 199 Z" fill="#FAF9F6"/>
+      <path d="M114 210 L126 210 L129 252 L120 264 L111 252 Z" fill="#B45309"/>
+      <path d="M113 203 L127 203 L125 212 L115 212 Z" fill="#92400E"/>
+      <!-- Leher -->
+      <rect x="104" y="164" width="32" height="38" rx="12" fill="#E2B49A"/>
+      <!-- Kepala & Wajah -->
+      <rect x="82" y="84" width="76" height="92" rx="36" fill="#EBC2AA"/>
+      <!-- Rambut Rapi -->
+      <path d="M80 120 C78 82, 98 66, 122 66 C148 66, 162 84, 160 120 C156 98, 146 88, 122 88 C98 88, 86 98, 80 120 Z" fill="#0F172A"/>
+      <path d="M86 84 C96 68, 136 64, 152 82 C142 74, 108 74, 86 84 Z" fill="#1E293B"/>
+      <!-- Alis & Mata -->
+      <path d="M95 117 Q104 113 112 117" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M128 117 Q136 113 145 117" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <circle cx="104" cy="124" r="3.2" fill="#0F172A"/>
+      <circle cx="136" cy="124" r="3.2" fill="#0F172A"/>
+      <!-- Kacamata Tipis Akademisi -->
+      <rect x="91" y="116" width="25" height="16" rx="4" fill="none" stroke="#334155" stroke-width="1.8"/>
+      <rect x="124" y="116" width="25" height="16" rx="4" fill="none" stroke="#334155" stroke-width="1.8"/>
+      <line x1="116" y1="123" x2="124" y2="123" stroke="#334155" stroke-width="1.8"/>
+      <!-- Hidung & Senyum Profesional -->
+      <path d="M120 124 L118 139 L123 140" stroke="#C59378" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M108 151 Q120 158 132 151" stroke="#9F644C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <!-- Badge Gelar -->
+      <rect x="14" y="14" width="66" height="22" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#B45309" stroke-width="1"/>
+      <text x="47" y="28" font-family="monospace" font-size="10" font-weight="bold" fill="#FAF9F6" text-anchor="middle">M.Kom.</text>
+    </svg>`;
+
+    const DEFAULT_PROFILE_PHOTO = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(DEFAULT_PROFILE_PHOTO_SVG)}`;
+
+    function isValidImageSource(src) {
+      if (!src || typeof src !== 'string') return false;
+      return (
+        src.startsWith('data:image/svg+xml') ||
+        src.startsWith('data:image/jpeg;base64,') ||
+        src.startsWith('data:image/png;base64,') ||
+        src.startsWith('data:image/webp;base64,') ||
+        src.startsWith('https://') ||
+        src.startsWith('http://') ||
+        src.startsWith('./') ||
+        src.startsWith('/')
+      );
+    }
+
+    function getSafeProfilePhotoSrc() {
+      const candidate = cvData && cvData.profilePhoto;
+      return isValidImageSource(candidate) ? candidate : DEFAULT_PROFILE_PHOTO;
+    }
+
+    function handleImageFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = DEFAULT_PROFILE_PHOTO;
+      if (cvData && cvData.profilePhoto !== DEFAULT_PROFILE_PHOTO) {
+        cvData.profilePhoto = DEFAULT_PROFILE_PHOTO;
+        DataService.save(cvData);
+      }
+    }
 
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
@@ -809,9 +891,9 @@
     }
 
     /**
-- =========================================================================
-- 2. REFERENSI 17 SDGs & 5 SDGs TERKAIT (TPB - PERPRES NO. 111 TAHUN 2022)
-- =========================================================================
+     * =========================================================================
+     * 2. REFERENSI 17 SDGs & 5 SDGs TERKAIT (TPB - PERPRES NO. 111 TAHUN 2022)
+     * =========================================================================
      */
     const ALL_17_SDGS = [
       { num: 1, code: "SDG 1", name: "Tanpa Kemiskinan", color: "#E5243B" },
@@ -877,9 +959,9 @@
     };
 
     /**
-- =========================================================================
-- 3. DATA LENGKAP CURRICULUM VITAE + PEMETAAN SDGs
-- =========================================================================
+     * =========================================================================
+     * 3. DATA LENGKAP CURRICULUM VITAE + PEMETAAN SDGs
+     * =========================================================================
      */
     const DEFAULT_CV_DATA = {
       profilePhoto: DEFAULT_PROFILE_PHOTO,
@@ -1480,11 +1562,11 @@
     };
 
     /**
-- =========================================================================
-- 4. DATA SERVICE LAYER (SIAP MIGRASI DATABASE / REST API)
-- =========================================================================
+     * =========================================================================
+     * 4. DATA SERVICE LAYER (SIAP MIGRASI DATABASE / REST API)
+     * =========================================================================
      */
-    const STORAGE_KEY = 'hasan_portfolio_cv_v3';
+    const STORAGE_KEY = 'hasan_portfolio_cv_v4';
 
     const DataService = {
       load() {
@@ -1492,10 +1574,11 @@
           const saved = localStorage.getItem(STORAGE_KEY);
           if (saved) {
             const parsed = JSON.parse(saved);
+            const validPhoto = isValidImageSource(parsed.profilePhoto) ? parsed.profilePhoto : DEFAULT_PROFILE_PHOTO;
             return {
               ...DEFAULT_CV_DATA,
               ...parsed,
-              profilePhoto: parsed.profilePhoto || DEFAULT_PROFILE_PHOTO
+              profilePhoto: validPhoto
             };
           }
         } catch (e) {
@@ -1508,7 +1591,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
           return true;
         } catch (e) {
-          showToast('Gagal menyimpan ke penyimpanan lokal browser.', 'warning');
+          showToast('Gagal menyimpan ke penyimpanan lokal browser (kuota penuh).', 'warning');
           return false;
         }
       },
@@ -1521,9 +1604,9 @@
     let cvData = DataService.load();
 
     /**
-- =========================================================================
-- 5. STATE UI & RENDER FUNCTIONS
-- =========================================================================
+     * =========================================================================
+     * 5. STATE UI & RENDER FUNCTIONS
+     * =========================================================================
      */
     let activeProjectCategory = 'ALL';
     let projectSearchQuery = '';
@@ -1546,11 +1629,17 @@
     }
 
     function syncProfilePhotos() {
-      const photoSrc = cvData.profilePhoto || DEFAULT_PROFILE_PHOTO;
+      const photoSrc = getSafeProfilePhotoSrc();
       const heroPhoto = document.getElementById('hero-profile-photo');
       const adminThumb = document.getElementById('admin-photo-thumb');
-      if (heroPhoto) heroPhoto.src = photoSrc;
-      if (adminThumb) adminThumb.src = photoSrc;
+      if (heroPhoto) {
+        heroPhoto.dataset.fallbackApplied = '0';
+        heroPhoto.src = photoSrc;
+      }
+      if (adminThumb) {
+        adminThumb.dataset.fallbackApplied = '0';
+        adminThumb.src = photoSrc;
+      }
     }
 
     function renderAll() {
@@ -1900,7 +1989,6 @@
 
       const sdgKeys = Object.keys(SDG_CATALOG);
 
-      // Hitung jumlah kontribusi riil (Buku + Publikasi + Proyek) per SDG terkait
       const metricsBySdg = {};
       let maxTotalCount = 1;
       sdgKeys.forEach(code => {
@@ -1938,7 +2026,7 @@
                 <span class="text-xs font-bold text-ink-900">1. Seluruh Tujuan (All 17 SDGs)</span>
                 <span class="text-[11px] font-mono text-ink-400">Klik tujuan aktif</span>
               </div>
-              <div class="grid grid-cols-6 sm:grid-cols-6 gap-1.5">
+              <div class="grid grid-cols-6 gap-1.5">
                 ${ALL_17_SDGS.map(item => {
                   const isMapped = Boolean(SDG_CATALOG[item.code]);
                   const isSelected = activeSdgFilter === item.code;
@@ -2182,9 +2270,9 @@
     }
 
     /**
-- =========================================================================
-- 6. GENERATOR & EXPORT CV UKURAN A4 PDF (DENGAN FOTO PROFIL)
-- =========================================================================
+     * =========================================================================
+     * 6. GENERATOR & EXPORT CV UKURAN A4 PDF (DENGAN FOTO PROFIL)
+     * =========================================================================
      */
     function openCvPreviewModal() {
       renderA4CvDocument();
@@ -2211,7 +2299,7 @@
       const mode = document.getElementById('cv-export-mode').value;
       const includePhoto = document.getElementById('cv-include-photo').checked;
       const email = getDecodedEmail();
-      const photoSrc = cvData.profilePhoto || DEFAULT_PROFILE_PHOTO;
+      const photoSrc = getSafeProfilePhotoSrc();
 
       const projectsToRender = mode === 'executive' ? cvData.projects.slice(0, 10) : cvData.projects;
       const pubsToRender = mode === 'executive' ? cvData.publications.slice(0, 8) : cvData.publications;
@@ -2248,9 +2336,10 @@
           ${includePhoto ? `
             <div class="shrink-0">
               <img
-                src="${escapeHTML(photoSrc)}"
+                id="cv-a4-profile-photo"
                 alt="Foto Profil Hasan, M.Kom."
-                class="w-[27mm] h-[34mm] object-cover object-top rounded border border-ink-900/25 shadow-xs"
+                onerror="handleImageFallback(this)"
+                class="w-[27mm] h-[34mm] object-cover object-top rounded border border-ink-900/25 shadow-xs bg-slate-900"
               />
             </div>
           ` : ''}
@@ -2259,7 +2348,7 @@
         <!-- RINGKASAN & BIDANG KEAHLIAN -->
         <div class="mt-3.5 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-1.5">
-1. Ringkasan Profesional &amp; Bidang Spesialisasi
+            1. Ringkasan Profesional &amp; Bidang Spesialisasi
           </h2>
           <p class="text-[9pt] text-ink-700 leading-relaxed">
             Praktisi rekayasa perangkat lunak enterprise (Odoo ERP, Laravel, Integrasi Sistem, Cloud &amp; DevOps) sekaligus dosen Ilmu Komputer dengan fokus penelitian pada <strong>${cvData.specializations.map(s => escapeHTML(s)).join(', ')}</strong>. Berpengalaman memimpin implementasi sistem ERP skala nasional serta aktif menulis buku ajar ber-ISBN dan artikel jurnal ilmiah.
@@ -2277,7 +2366,7 @@
         <!-- PENGALAMAN KARIER -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-2. Pengalaman Karier Profesional &amp; Akademik
+            2. Pengalaman Karier Profesional &amp; Akademik
           </h2>
           <div class="space-y-2.5">
             ${cvData.career.map(c => `
@@ -2300,7 +2389,7 @@
         <!-- KUALIFIKASI PENDIDIKAN -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-3. Kualifikasi Pendidikan
+            3. Kualifikasi Pendidikan
           </h2>
           <div class="space-y-2">
             ${cvData.education.map(edu => `
@@ -2323,7 +2412,7 @@
         <!-- ACADEMIC PEER REVIEWER -->
         <div class="mt-4 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-4. Pengalaman Academic Peer Reviewer
+            4. Pengalaman Academic Peer Reviewer
           </h2>
           <div class="space-y-1.5 text-[8.5pt]">
             ${cvData.reviewers.map(r => `
@@ -2341,7 +2430,7 @@
         <!-- BUKU & PUBLIKASI ILMIAH -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-5. Buku Referensi &amp; Publikasi Ilmiah (${mode === 'executive' ? 'Pilihan Utama' : `${cvData.books.length} Buku, ${cvData.publications.length} Artikel`})
+            5. Buku Referensi &amp; Publikasi Ilmiah (${mode === 'executive' ? 'Pilihan Utama' : `${cvData.books.length} Buku, ${cvData.publications.length} Artikel`})
           </h2>
           <div class="space-y-1.5 mb-2.5">
             ${cvData.books.map(b => `
@@ -2367,7 +2456,7 @@
         <!-- PORTOFOLIO PROYEK -->
         <div class="mt-4">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-6. Portofolio Proyek Enterprise &amp; Aplikasi (${mode === 'executive' ? '10 Proyek Terbaru' : `${cvData.projects.length} Proyek`})
+            6. Portofolio Proyek Enterprise &amp; Aplikasi (${mode === 'executive' ? '10 Proyek Terbaru' : `${cvData.projects.length} Proyek`})
           </h2>
           <div class="space-y-1.5">
             ${projectsToRender.map(pr => `
@@ -2388,7 +2477,7 @@
         <!-- PENGAJARAN & SERTIFIKASI RINGKAS -->
         <div class="mt-4 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-7. Rekapitulasi Tridharma Perguruan Tinggi &amp; Sertifikasi
+            7. Rekapitulasi Tridharma Perguruan Tinggi &amp; Sertifikasi
           </h2>
           <p class="text-[8.5pt] text-ink-700 mb-1.5">
             <strong>Mata Kuliah Diampu (${cvData.courses.length} Mata Kuliah):</strong>
@@ -2410,7 +2499,7 @@
         <!-- KONTRIBUSI SDGs INDONESIA -->
         <div class="mt-4 cv-avoid-break">
           <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-1.5">
-8. Kontribusi Tujuan Pembangunan Berkelanjutan (SDGs Indonesia)
+            8. Kontribusi Tujuan Pembangunan Berkelanjutan (SDGs Indonesia)
           </h2>
           <div class="grid grid-cols-1 gap-1 text-[8.2pt] text-ink-700">
             ${Object.values(SDG_CATALOG).map(s => `
@@ -2421,12 +2510,18 @@
           </div>
         </div>
       `;
+
+      // Set src foto secara langsung setelah innerHTML terbentuk agar data URI tidak ter-escape
+      const a4PhotoEl = document.getElementById('cv-a4-profile-photo');
+      if (a4PhotoEl) {
+        a4PhotoEl.src = photoSrc;
+      }
     }
 
     /**
-- =========================================================================
-- 7. MODE KELOLA KONTEN CV (ADMIN PREVIEW CRUD TANPA CREDENTIAL)
-- =========================================================================
+     * =========================================================================
+     * 7. MODE KELOLA KONTEN CV (ADMIN PREVIEW CRUD TANPA CREDENTIAL)
+     * =========================================================================
      */
     const COLLECTION_SCHEMAS = {
       projects: [
@@ -2507,10 +2602,16 @@
       }
       const reader = new FileReader();
       reader.onload = function(e) {
-        cvData.profilePhoto = e.target.result;
-        DataService.save(cvData);
-        syncProfilePhotos();
-        showToast('Foto profil berhasil diperbarui.', 'success');
+        const result = e.target && e.target.result;
+        if (!isValidImageSource(result)) {
+          showToast('Format file gambar tidak valid.', 'warning');
+          return;
+        }
+        cvData.profilePhoto = result;
+        if (DataService.save(cvData)) {
+          syncProfilePhotos();
+          showToast('Foto profil berhasil diperbarui.', 'success');
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -2519,7 +2620,7 @@
       cvData.profilePhoto = DEFAULT_PROFILE_PHOTO;
       DataService.save(cvData);
       syncProfilePhotos();
-      showToast('Foto profil dikembalikan ke foto resmi bawaan.', 'info');
+      showToast('Foto profil dikembalikan ke avatar resmi bawaan.', 'info');
     }
 
     function toggleAdminMode(show) {
@@ -2715,9 +2816,9 @@
     }
 
     /**
-- =========================================================================
-- 8. EVENT LISTENERS & INITIALIZATION
-- =========================================================================
+     * =========================================================================
+     * 8. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
      */
     document.addEventListener('DOMContentLoaded', () => {
       const mobileBtn = document.getElementById('mobile-menu-btn');
