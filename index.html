@@ -271,10 +271,12 @@
                 <div class="relative shrink-0">
                   <img
                     id="hero-profile-photo"
-                    src="./Hasan-MKom_2.jpg"
+                    src="https://drive.google.com/thumbnail?id=1UXKGcQHRMXIaJ4k2WPEP0DSjabSANni0&sz=w1000"
                     alt="Foto Profil Hasan, M.Kom."
+                    loading="eager"
+                    referrerpolicy="no-referrer"
                     onerror="handleImageFallback(this)"
-                    class="w-24 h-28 sm:w-28 sm:h-32 object-cover object-top rounded-xl border-2 border-paper-200 shadow-xs bg-slate-900"
+                    class="w-28 h-36 sm:w-32 sm:h-40 object-cover object-[50%_18%] rounded-xl border-2 border-paper-200 shadow-xs bg-slate-900"
                   />
                 </div>
                 <div class="space-y-2">
@@ -650,9 +652,9 @@
           <option value="executive">CV Ringkas Eksekutif (Proyek &amp; Publikasi Utama)</option>
         </select>
 
-        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-700 cursor-pointer select-none">
-          <input type="checkbox" id="cv-include-photo" checked onchange="renderA4CvDocument()" class="rounded border-paper-200 text-brand-900 focus:ring-brand-900" />
-          <span>Tampilkan Foto</span>
+        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-700 cursor-pointer select-none" title="Direkomendasikan nonaktif untuk standar ATS">
+          <input type="checkbox" id="cv-include-photo" onchange="renderA4CvDocument()" class="rounded border-paper-200 text-brand-900 focus:ring-brand-900" />
+          <span>Tampilkan Foto (Opsional)</span>
         </label>
       </div>
 
@@ -746,7 +748,7 @@
      * 1. FOTO PROFIL TERTANAM & UTILITAS KEAMANAN
      * =========================================================================
      */
-    const EMBEDDED_PROFILE_PHOTO = './Hasan-MKom_2.jpg';
+    const EMBEDDED_PROFILE_PHOTO = 'https://drive.google.com/thumbnail?id=1UXKGcQHRMXIaJ4k2WPEP0DSjabSANni0&sz=w1000';
 
     const FALLBACK_PROFILE_PHOTO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280">
       <defs>
@@ -2269,215 +2271,176 @@
       const mode = document.getElementById('cv-export-mode').value;
       const includePhoto = document.getElementById('cv-include-photo').checked;
       const email = getDecodedEmail();
-
-      const projectsToRender = mode === 'executive' ? cvData.projects.slice(0, 10) : cvData.projects;
+    
+      const projectsToRender = mode === 'executive' ? cvData.projects.slice(0, 8) : cvData.projects;
       const pubsToRender = mode === 'executive' ? cvData.publications.slice(0, 8) : cvData.publications;
-      const certsToRender = mode === 'executive' ? cvData.certifications.slice(0, 12) : cvData.certifications;
-
+      const certsToRender = mode === 'executive' ? cvData.certifications.slice(0, 10) : cvData.certifications;
+    
+      sheet.style.fontFamily = 'Arial, Helvetica, sans-serif';
+      sheet.style.color = '#111827';
+      sheet.style.lineHeight = '1.42';
+    
       sheet.innerHTML = `
-        <!-- HEADER CV A4 -->
-        <div class="flex items-start justify-between gap-5 pb-4 border-b-2 border-ink-900 cv-avoid-break">
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-[9px] font-mono uppercase tracking-widest text-accent-700 font-bold">Curriculum Vitae</span>
-              <span class="text-ink-400 text-[9]">&bull;</span>
-              <span class="text-[9px] font-mono text-ink-500">Updated 2026</span>
-            </div>
-            <h1 class="font-serif text-[24pt] font-bold text-ink-900 leading-tight tracking-tight">
-              Hasan, M.Kom.
+        <!-- HEADER CV ATS -->
+        <div class="pb-3 border-b border-black cv-avoid-break" style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
+          <div style="flex:1; min-width:0;">
+            <h1 style="font-size:20pt; font-weight:700; margin:0; letter-spacing:0.2px; color:#000000;">
+              HASAN, M.KOM.
             </h1>
-            <p class="text-[10.5pt] font-semibold text-accent-700 mt-0.5">
-              Software Engineer &amp; Developer &mdash; Lecturer &amp; Assistant Professor
+            <p style="font-size:10.5pt; font-weight:600; margin:2px 0 6px 0; color:#1f2937;">
+              Software Engineer &amp; Developer | Computer Science Lecturer
             </p>
-            <p class="text-[8.5pt] text-ink-700 mt-2 leading-snug">
-              <strong>Afiliasi:</strong> PT Juke Solusi Teknologi (Jakarta Pusat) &bull; STTI Sony Sugema (Karawang, Jawa Barat)
+            <p style="font-size:8.8pt; margin:0; color:#1f2937; line-height:1.4;">
+              Karawang / Jakarta, Indonesia &nbsp;|&nbsp; ${escapeHTML(email)} &nbsp;|&nbsp;
+              linkedin.com/in/san-hasan<br/>
+              Google Scholar: B8udTHEAAAAJ &nbsp;|&nbsp; YouTube: @HasanEduTech &nbsp;|&nbsp;
+              Bahasa: Indonesia (Native), English (Professional)
             </p>
-            <div class="mt-2 pt-2 border-t border-paper-200 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 text-[8.5pt] font-mono text-ink-700">
-              <div><strong>Email:</strong> ${escapeHTML(email)}</div>
-              <div><strong>Domisili:</strong> Karawang / Jakarta, Indonesia</div>
-              <div><strong>LinkedIn:</strong> linkedin.com/in/san-hasan</div>
-              <div><strong>Scholar:</strong> scholar.google.com (ID: B8udTHEAAAAJ)</div>
-              <div><strong>YouTube:</strong> youtube.com/@HasanEduTech</div>
-              <div><strong>Bahasa:</strong> Indonesia (Native), English (Professional)</div>
-            </div>
           </div>
-
           ${includePhoto ? `
-            <div class="shrink-0">
+            <div style="flex-shrink:0;">
               <img
-                id="cv-a4-profile-photo"
                 src="${EMBEDDED_PROFILE_PHOTO}"
                 alt="Foto Profil Hasan, M.Kom."
+                referrerpolicy="no-referrer"
                 onerror="handleImageFallback(this)"
-                class="w-[27mm] h-[34mm] object-cover object-top rounded border border-ink-900/25 shadow-xs bg-slate-900"
+                style="width:26mm; height:33mm; object-fit:cover; object-position:50% 18%; border:1px solid #cbd5e1;"
               />
             </div>
           ` : ''}
         </div>
-
-        <!-- RINGKASAN & BIDANG KEAHLIAN -->
-        <div class="mt-3.5 cv-avoid-break">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-1.5">
-            1. Ringkasan Profesional &amp; Bidang Spesialisasi
+    
+        <!-- RINGKASAN PROFESIONAL -->
+        <div style="margin-top:12px;" class="cv-avoid-break">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 5px 0; color:#000000;">
+            Ringkasan Profesional
           </h2>
-          <p class="text-[9pt] text-ink-700 leading-relaxed">
-            Praktisi rekayasa perangkat lunak enterprise (Odoo ERP, Laravel, Integrasi Sistem, Cloud &amp; DevOps) sekaligus dosen Ilmu Komputer dengan fokus penelitian pada <strong>${cvData.specializations.map(s => escapeHTML(s)).join(', ')}</strong>. Berpengalaman memimpin implementasi sistem ERP skala nasional serta aktif menulis buku ajar ber-ISBN dan artikel jurnal ilmiah.
+          <p style="font-size:9pt; margin:0; text-align:justify;">
+            Software Engineer &amp; ERP Developer dengan pengalaman sejak 2018 dalam pengembangan sistem enterprise (Odoo ERP, Laravel, integrasi API, Google Cloud Platform, BigQuery, dan Oracle) serta Dosen Ilmu Komputer di STTI Sony Sugema. Fokus penelitian pada ${cvData.specializations.map(s => escapeHTML(s)).join(', ')}. Aktif menulis buku ajar ber-ISBN, publikasi jurnal ilmiah terakreditasi, dan berperan sebagai Academic Peer Reviewer.
           </p>
-          <div class="mt-2 grid grid-cols-2 gap-2 text-[8.5pt]">
+        </div>
+    
+        <!-- KEAHLIAN TEKNIS (SINGLE COLUMN ATS) -->
+        <div style="margin-top:12px;" class="cv-avoid-break">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 5px 0; color:#000000;">
+            Keahlian Teknis &amp; Kompetensi
+          </h2>
+          <ul style="font-size:9pt; margin:0; padding-left:16px; list-style-type:disc;">
             ${cvData.skills.map(g => `
-              <div class="bg-paper-50 px-2.5 py-1.5 rounded border border-paper-200">
-                <span class="font-bold text-ink-900">${escapeHTML(g.category)}:</span>
-                <span class="text-ink-700">${g.items.map(i => escapeHTML(i)).join(', ')}</span>
-              </div>
+              <li style="margin-bottom:2px;">
+                <strong>${escapeHTML(g.category)}:</strong> ${g.items.map(i => escapeHTML(i)).join(', ')}
+              </li>
             `).join('')}
-          </div>
+          </ul>
         </div>
-
-        <!-- PENGALAMAN KARIER -->
-        <div class="mt-4">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            2. Pengalaman Karier Profesional &amp; Akademik
+    
+        <!-- PENGALAMAN KERJA -->
+        <div style="margin-top:12px;">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 6px 0; color:#000000;">
+            Pengalaman Kerja
           </h2>
-          <div class="space-y-2.5">
-            ${cvData.career.map(c => `
-              <div class="cv-avoid-break">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="font-bold text-[9.5pt] text-ink-900">${escapeHTML(c.role)}</span>
-                    <span class="text-[9pt] text-ink-700"> &mdash; ${escapeHTML(c.company)}</span>
-                  </div>
-                  <span class="text-[8.5pt] font-mono text-ink-500 shrink-0">${escapeHTML(c.period)}</span>
-                </div>
-                <ul class="list-disc pl-4 mt-1 space-y-0.5 text-[8.5pt] text-ink-700">
-                  ${(c.duties || []).map(d => `<li>${escapeHTML(d)}</li>`).join('')}
-                </ul>
+          ${cvData.career.map(c => `
+            <div style="margin-bottom:8px;" class="cv-avoid-break">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                <strong style="font-size:9.5pt; color:#000000;">${escapeHTML(c.role)} &mdash; ${escapeHTML(c.company)}</strong>
+                <span style="font-size:8.5pt; color:#374151; white-space:nowrap;">${escapeHTML(c.period)}</span>
               </div>
-            `).join('')}
-          </div>
+              <ul style="font-size:8.8pt; margin:3px 0 0 0; padding-left:16px; list-style-type:disc;">
+                ${(c.duties || []).map(d => `<li style="margin-bottom:1.5px;">${escapeHTML(d)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
         </div>
-
-        <!-- KUALIFIKASI PENDIDIKAN -->
-        <div class="mt-4">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            3. Kualifikasi Pendidikan
+    
+        <!-- PENDIDIKAN -->
+        <div style="margin-top:12px;">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 6px 0; color:#000000;">
+            Pendidikan
           </h2>
-          <div class="space-y-2">
-            ${cvData.education.map(edu => `
-              <div class="cv-avoid-break">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="font-bold text-[9.5pt] text-ink-900">${escapeHTML(edu.degree)}</span>
-                    <span class="text-[9pt] text-ink-700"> &mdash; ${escapeHTML(edu.institution)}</span>
-                  </div>
-                  <span class="text-[8.5pt] font-mono text-ink-500 shrink-0">
-                    ${escapeHTML(edu.period)} ${edu.gpa && edu.gpa !== '-' ? `(IPK: ${escapeHTML(edu.gpa)})` : `(${escapeHTML(edu.status)})`}
-                  </span>
-                </div>
-                <p class="text-[8.2pt] text-ink-500 mt-0.5">Tugas Akhir/Tesis: ${escapeHTML(edu.thesis)}</p>
+          ${cvData.education.map(edu => `
+            <div style="margin-bottom:6px;" class="cv-avoid-break">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                <strong style="font-size:9.2pt; color:#000000;">${escapeHTML(edu.degree)}, ${escapeHTML(edu.institution)}</strong>
+                <span style="font-size:8.5pt; color:#374151; white-space:nowrap;">
+                  ${escapeHTML(edu.period)}${edu.gpa && edu.gpa !== '-' ? ` | IPK ${escapeHTML(edu.gpa)}` : ''}
+                </span>
               </div>
-            `).join('')}
-          </div>
+              <p style="font-size:8.6pt; margin:1px 0 0 0; color:#374151;">
+                ${escapeHTML(edu.status)}. Tugas Akhir/Tesis: ${escapeHTML(edu.thesis)}
+              </p>
+            </div>
+          `).join('')}
         </div>
-
-        <!-- ACADEMIC PEER REVIEWER -->
-        <div class="mt-4 cv-avoid-break">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            4. Pengalaman Academic Peer Reviewer
+    
+        <!-- PORTOFOLIO PROYEK -->
+        <div style="margin-top:12px;">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 6px 0; color:#000000;">
+            Proyek Implementasi (${mode === 'executive' ? 'Proyek Utama' : `${cvData.projects.length} Proyek`})
           </h2>
-          <div class="space-y-1.5 text-[8.5pt]">
-            ${cvData.reviewers.map(r => `
-              <div>
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-bold text-ink-900">${escapeHTML(r.journal)}</span>
-                  <span class="font-mono text-[8pt] text-ink-500">${escapeHTML(r.period)}</span>
-                </div>
-                <p class="text-ink-700">${escapeHTML(r.institution)} &bull; <span class="font-mono text-[8pt]">${escapeHTML(r.sk)}</span></p>
+          ${projectsToRender.map(pr => `
+            <div style="margin-bottom:5px;" class="cv-avoid-break">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                <strong style="font-size:9pt; color:#000000;">${escapeHTML(pr.title)} (${escapeHTML(pr.tech)})</strong>
+                <span style="font-size:8.3pt; color:#374151; white-space:nowrap;">${escapeHTML(pr.period)}</span>
               </div>
-            `).join('')}
-          </div>
+              <p style="font-size:8.6pt; margin:1px 0 0 0; color:#1f2937;">${escapeHTML(pr.description)}</p>
+            </div>
+          `).join('')}
         </div>
-
+    
         <!-- BUKU & PUBLIKASI ILMIAH -->
-        <div class="mt-4">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            5. Buku Referensi &amp; Publikasi Ilmiah (${mode === 'executive' ? 'Pilihan Utama' : `${cvData.books.length} Buku, ${cvData.publications.length} Artikel`})
+        <div style="margin-top:12px;">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 6px 0; color:#000000;">
+            Buku &amp; Publikasi Ilmiah
           </h2>
-          <div class="space-y-1.5 mb-2.5">
-            ${cvData.books.map(b => `
-              <div class="text-[8.5pt] bg-paper-50 p-2 rounded border border-paper-200 cv-avoid-break">
-                <span class="font-mono text-[8pt] font-bold text-teal-700">[BUKU • ${escapeHTML(b.year)} • ISBN ${escapeHTML(b.isbn)}]</span>
-                <span class="font-bold text-ink-900"> ${escapeHTML(b.title)}</span>
-                <span class="text-ink-600"> &mdash; Penulis: ${escapeHTML(b.author)}.</span>
-              </div>
-            `).join('')}
-          </div>
-          <ol class="list-decimal pl-4 space-y-1 text-[8.3pt] text-ink-700">
+          ${cvData.books.map(b => `
+            <p style="font-size:8.8pt; margin:0 0 3px 0;" class="cv-avoid-break">
+              <strong>[Buku, ${escapeHTML(b.year)}]</strong> ${escapeHTML(b.title)}. Penulis: ${escapeHTML(b.author)}. ISBN: ${escapeHTML(b.isbn)}.
+            </p>
+          `).join('')}
+          <ol style="font-size:8.6pt; margin:4px 0 0 0; padding-left:16px;">
             ${pubsToRender.map(p => `
-              <li class="cv-avoid-break">
-                <span class="text-ink-900 font-semibold">${escapeHTML(p.title)}</span>.
-                <span>${escapeHTML(p.authors)}</span>.
-                <em>${escapeHTML(p.venue)}</em>, ${escapeHTML(p.year)}.
-                ${p.doi ? `<span class="font-mono text-[7.8pt] text-ink-500">DOI: ${escapeHTML(p.doi)}</span>` : ''}
+              <li style="margin-bottom:2.5px;" class="cv-avoid-break">
+                ${escapeHTML(p.authors)} (${escapeHTML(p.year)}). <strong>${escapeHTML(p.title)}</strong>. <em>${escapeHTML(p.venue)}</em>.${p.doi ? ` DOI: ${escapeHTML(p.doi)}` : ''}
               </li>
             `).join('')}
           </ol>
         </div>
-
-        <!-- PORTOFOLIO PROYEK -->
-        <div class="mt-4">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            6. Portofolio Proyek Enterprise &amp; Aplikasi (${mode === 'executive' ? '10 Proyek Terbaru' : `${cvData.projects.length} Proyek`})
+    
+        <!-- PEER REVIEWER -->
+        <div style="margin-top:12px;" class="cv-avoid-break">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 5px 0; color:#000000;">
+            Academic Peer Reviewer
           </h2>
-          <div class="space-y-1.5">
-            ${projectsToRender.map(pr => `
-              <div class="text-[8.4pt] cv-avoid-break">
-                <div class="flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="font-bold text-ink-900">${escapeHTML(pr.title)}</span>
-                    <span class="font-mono text-[8pt] text-accent-700"> (${escapeHTML(pr.tech)})</span>
-                  </div>
-                  <span class="font-mono text-[8pt] text-ink-500 shrink-0">${escapeHTML(pr.period)}</span>
-                </div>
-                <p class="text-ink-700 leading-snug">${escapeHTML(pr.description)}</p>
-              </div>
+          <ul style="font-size:8.8pt; margin:0; padding-left:16px; list-style-type:disc;">
+            ${cvData.reviewers.map(r => `
+              <li style="margin-bottom:2px;">
+                <strong>${escapeHTML(r.journal)}</strong> (${escapeHTML(r.period)}) &mdash; ${escapeHTML(r.institution)} | ${escapeHTML(r.sk)}.
+              </li>
             `).join('')}
-          </div>
+          </ul>
         </div>
-
-        <!-- PENGAJARAN & SERTIFIKASI RINGKAS -->
-        <div class="mt-4 cv-avoid-break">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-2">
-            7. Rekapitulasi Tridharma Perguruan Tinggi &amp; Sertifikasi
+    
+        <!-- PENGAJARAN & SERTIFIKASI -->
+        <div style="margin-top:12px;" class="cv-avoid-break">
+          <h2 style="font-size:10pt; font-weight:700; text-transform:uppercase; border-bottom:1px solid #111827; padding-bottom:2px; margin:0 0 5px 0; color:#000000;">
+            Pengajaran, Pembimbingan &amp; Sertifikasi
           </h2>
-          <p class="text-[8.5pt] text-ink-700 mb-1.5">
-            <strong>Mata Kuliah Diampu (${cvData.courses.length} Mata Kuliah):</strong>
+          <p style="font-size:8.6pt; margin:0 0 3px 0;">
+            <strong>Mata Kuliah Diampu (${cvData.courses.length}):</strong>
             ${cvData.courses.map(c => `${escapeHTML(c.name)} (${escapeHTML(c.count)})`).join(', ')}.
           </p>
-          <p class="text-[8.5pt] text-ink-700 mb-2">
-            <strong>Pembimbingan &amp; Pengujian Tugas Akhir:</strong> Membimbing <strong>25 mahasiswa sarjana lulus</strong> (2023–2025) serta bertugas sebagai komite penguji pada <strong>${cvData.examinations.length} sidang skripsi</strong> di STTI Sony Sugema.
+          <p style="font-size:8.6pt; margin:0 0 5px 0;">
+            <strong>Pembimbingan &amp; Pengujian:</strong> Membimbing 25 mahasiswa sarjana lulus (2023&ndash;2025) dan menguji ${cvData.examinations.length} sidang skripsi di STTI Sony Sugema.
           </p>
-          <div class="text-[8.2pt] text-ink-700">
-            <strong>Sertifikasi &amp; Pelatihan (${mode === 'executive' ? '12 Terbaru' : `${cvData.certifications.length} Sertifikasi`}):</strong>
-            <ul class="list-disc pl-4 mt-1 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5">
-              ${certsToRender.map(cert => `
-                <li>${escapeHTML(cert.title)} <span class="text-ink-500">(${escapeHTML(cert.issuer)}, ${escapeHTML(cert.date)})</span></li>
-              `).join('')}
-            </ul>
-          </div>
-        </div>
-
-        <!-- KONTRIBUSI SDGs INDONESIA -->
-        <div class="mt-4 cv-avoid-break">
-          <h2 class="text-[9.5pt] font-mono uppercase tracking-wider font-bold text-ink-900 border-b border-paper-200 pb-1 mb-1.5">
-            8. Kontribusi Tujuan Pembangunan Berkelanjutan (SDGs Indonesia)
-          </h2>
-          <div class="grid grid-cols-1 gap-1 text-[8.2pt] text-ink-700">
-            ${Object.values(SDG_CATALOG).map(s => `
-              <div>
-                <strong class="text-ink-900">${escapeHTML(s.code)} (${escapeHTML(s.shortTitle)}):</strong> ${escapeHTML(s.summary)}
-              </div>
+          <strong style="font-size:8.6pt; display:block; margin-bottom:2px;">Sertifikasi &amp; Pelatihan (${mode === 'executive' ? 'Pilihan Terbaru' : `${cvData.certifications.length} Sertifikasi`}):</strong>
+          <ul style="font-size:8.4pt; margin:0; padding-left:16px; list-style-type:disc;">
+            ${certsToRender.map(cert => `
+              <li style="margin-bottom:1px;">
+                ${escapeHTML(cert.title)} &mdash; ${escapeHTML(cert.issuer)} (${escapeHTML(cert.date)})
+              </li>
             `).join('')}
-          </div>
+          </ul>
         </div>
       `;
     }
